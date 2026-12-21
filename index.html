@@ -976,8 +976,8 @@ a { color: inherit; }
               <span id="cta-primary-label">Get the 2027 Hub — $12 on Gumroad</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="cta-btn cta-btn-secondary" id="cta-secondary" href="https://ctee.kr/item/store/129853" target="_blank" rel="noopener noreferrer">
-              <span id="cta-secondary-label">Korean edition on Ctee</span>
+            <a class="cta-btn cta-btn-secondary" id="cta-secondary" href="https://ctee.kr/item/store/133165" target="_blank" rel="noopener noreferrer">
+              <span id="cta-secondary-label">Ctee Mini Pack (₩1,900 · KR)</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -1004,7 +1004,7 @@ a { color: inherit; }
    2027 Freelancer Tax, Hourly Rate & Net Profit Calculator
    PRODUCT LINKS (single edit point for the CTA banner)
    - gumroad   : 2027 Side-Hustle & Freelancer Business Hub (English, $12)
-   - ctee      : 2027 프리랜서·사이드허슬 비즈니스 허브 (Korean item on Ctee, 12,900원)
+   - ctee      : 2027 프리랜서 3.3% 환급·경비 10분 점검 미니팩 (Korean mini pack on Ctee, 1,900원)
    - cteeStore : 샘즈데이터 스토어 storefront (fallback / "all products")
    ========================================================================== */
 const PRODUCT_LINKS = {
@@ -1812,14 +1812,14 @@ if (typeof module !== "undefined" && module.exports) {
       "cta.li3": "8-page playbook: pricing formula, quarterly tax checklist, invoice & follow-up routine",
       "cta.li4": "Excel 2016+ · Google Sheets · LibreOffice Calc — no macros, no subscription",
       "cta.primaryBtnEn": "Get the 2027 Hub — $12 on Gumroad",
-      "cta.primaryBtnKo": "Buy the Korean edition on Ctee — 12,900 won",
-      "cta.secondaryBtnEn": "Korean edition on Ctee",
+      "cta.primaryBtnKo": "Get the Ctee Mini Pack — ₩1,900",
+      "cta.secondaryBtnEn": "Ctee Mini Pack (₩1,900 · KR)",
       "cta.secondaryBtnKo": "English edition on Gumroad — $12",
       "cta.storeLink": "See all products in the samsdata store",
-      "cta.footEn": "2027 Side-Hustle & Freelancer Business Hub · ZIP with Excel + Google Sheets workbook and an 8-page PDF playbook · Instant download · Built for US 1099 / Schedule C and Korean freelancers.",
-      "cta.footKo": "Korean edition: early-bird 12,900 won (regular 15,900 won) · 7-sheet Excel & Google Sheets hub + 8-page PDF playbook · Instant download.",
+      "cta.footEn": "2027 Side-Hustle & Freelancer Business Hub · ZIP with Excel + Google Sheets workbook and an 8-page PDF playbook · Instant download · Built for US 1099 / Schedule C freelancers. Korean 3.3% refund & expense check mini pack: ₩1,900 on Ctee.",
+      "cta.footKo": "Korean 3.3% refund & expense 10-minute check mini pack: ₩1,900 · 2-tab Excel auto-check sheet (3.3% withholding, simple vs actual expenses, May refund/additional due, true hourly rate) + 4-page PDF guide · Instant download.",
       "cta.copyEn": "At these numbers you keep <strong>{net}</strong> after <strong>{tax}</strong> in tax — a true rate of <strong>{rate}</strong>. The 2027 Side-Hustle & Freelancer Business Hub keeps your income, expenses, tax reserve, clients and subscriptions in one auto-calculating workbook, so next year's version of this page is already filled in.",
-      "cta.copyKo": "You keep <strong>{net}</strong> after tax, with <strong>{withheld}</strong> already withheld at 3.3% and <strong>{settle}</strong> expected at the May settlement. The 2027 Freelancer Business Hub keeps income, expenses, tax reserve, clients and subscriptions in one auto-calculating workbook.",
+      "cta.copyKo": "You keep <strong>{net}</strong> after tax, with <strong>{withheld}</strong> already withheld at 3.3% and <strong>{settle}</strong> expected at the May settlement. Move these numbers into the 2027 Freelancer 3.3% Refund & Expense 10-Minute Check Mini Pack's Excel sheet to check your withholding, May settlement and true hourly rate in 10 minutes.",
       "cta.settleDueWord": "additional due",
       "cta.settleRefundWord": "refund",
 
@@ -1851,7 +1851,7 @@ if (typeof module !== "undefined" && module.exports) {
       "nav.charts": "차트·상세 내역",
       "nav.target": "목표 시급",
       "nav.method": "계산 방법",
-      "nav.cta": "2027 허브",
+      "nav.cta": "미니팩 1,900원",
 
       "calc.eyebrow": "STEP 01 · 수입과 시간 입력",
       "calc.title": "총수입·경비·근무 시간을 입력하세요",
@@ -2098,22 +2098,22 @@ if (typeof module !== "undefined" && module.exports) {
       "method.disclaimerTitle": "꼭 확인하세요.",
       "method.disclaimer": "이 계산기는 세무·법률·재무 자문이 아닙니다. 세율·경비율·공제는 개인의 상황과 거주지, 법령 개정에 따라 달라지며 실제 결과와 다를 수 있습니다. 신고·가격 결정 전에 국세청 홈택스 또는 세무 전문가와 확인하세요. 입력값은 브라우저 밖으로 나가지 않습니다.",
 
-      "cta.kicker": "2027 프리랜서 비즈니스 허브 · 다음 단계",
-      "cta.title": "올해 숫자를 매달 관리하는 2027 프리랜서 허브로",
-      "cta.badge": "2027 에디션",
-      "cta.li1": "7개 시트 엑셀·구글 시트 허브 — 매출 장부(200행)·경비 장부·세금 적립·고객 CRM·구독 관리",
-      "cta.li2": "분기별 세금 적립 현황과 추가 적립액 자동 계산",
-      "cta.li3": "8페이지 플레이북 — 가격 공식, 분기 세무 체크리스트, 인보이스·팔로업 루틴",
-      "cta.li4": "엑셀 2016 이상 · 구글 스프레드시트 · LibreOffice Calc — 매크로 없음, 구독 없음",
+      "cta.kicker": "2027 프리랜서 미니팩 · 다음 단계",
+      "cta.title": "2027 프리랜서 3.3% 환급·경비 10분 점검 미니팩",
+      "cta.badge": "1,900원",
+      "cta.li1": "3.3% 환급·경비 자동점검 엑셀 시트(2탭) — 거래처별 수입 30행만 적으면 3.3% 원천징수·단순경비율 vs 실제경비·5월 환급/추가납부·실질 시급이 자동 계산",
+      "cta.li2": "4쪽 핵심 가이드 PDF — 환급 vs 추가납부 원리, 필요경비 12가지, 5월 전 7일 액션 플랜, 세금 적립 통장·실질 시급 팁",
+      "cta.li3": "업종별 단순경비율 표(인적용역 940*** 7종) + 증빙 체크리스트 12항목·FAQ 8문항 포함",
+      "cta.li4": "엑셀 2016 이상 · Google 스프레드시트 · LibreOffice Calc — 매크로 없음 · 1,900원 즉시 다운로드",
       "cta.primaryBtnEn": "2027 허브 구매 — Gumroad $12",
-      "cta.primaryBtnKo": "크티에서 구매 — 얼리버드 12,900원",
-      "cta.secondaryBtnEn": "한국어판 크티에서 보기",
+      "cta.primaryBtnKo": "크티에서 미니팩 구매 — 1,900원",
+      "cta.secondaryBtnEn": "크티 미니팩 — ₩1,900",
       "cta.secondaryBtnKo": "영문판 Gumroad — $12",
       "cta.storeLink": "샘즈데이터 스토어 전체 상품 보기",
-      "cta.footEn": "2027 사이드허슬·프리랜서 비즈니스 허브 · 엑셀·구글 시트 워크북 + 8페이지 PDF 플레이북 ZIP · 즉시 다운로드 · 미국 1099 / 한국 프리랜서 모두 사용 가능",
-      "cta.footKo": "얼리버드 12,900원 (정가 15,900원) · 7개 시트 엑셀·구글 시트 허브 + 8페이지 PDF 플레이북 · 구매 즉시 다운로드 · 디지털 상품은 다운로드 후 환불 불가",
+      "cta.footEn": "2027 사이드허슬·프리랜서 비즈니스 허브 · 엑셀·구글 시트 워크북 + 8페이지 PDF 플레이북 ZIP · 즉시 다운로드 · 미국 1099 / Schedule C 프리랜서용 · 한국어 3.3% 환급·경비 점검 미니팩은 크티에서 ₩1,900",
+      "cta.footKo": "1,900원 · 3.3% 환급·경비 자동점검 엑셀 2탭 + 4쪽 핵심 가이드 PDF · 구매 즉시 다운로드 · 디지털 상품은 다운로드 후 환불 불가",
       "cta.copyEn": "이 숫자대로라면 세금 <strong>{tax}</strong>을 내고 <strong>{net}</strong>이 남습니다 — 실질 시급 <strong>{rate}</strong>. 2027 프리랜서·사이드허슬 비즈니스 허브는 매출·경비·세금 적립·고객 CRM·구독을 한 파일에서 자동으로 굴려 줍니다.",
-      "cta.copyKo": "세후 순수익 <strong>{net}</strong>, 이미 뺀 3.3% 원천징수 <strong>{withheld}</strong>, 5월 정산 예상 <strong>{settle}</strong>. 2027 프리랜서·사이드허슬 비즈니스 허브는 매출·경비·세금 적립·고객 CRM·구독을 한 파일에서 자동으로 굴려 줍니다.",
+      "cta.copyKo": "세후 순수익 <strong>{net}</strong>, 이미 뺀 3.3% 원천징수 <strong>{withheld}</strong>, 5월 정산 예상 <strong>{settle}</strong>. 이 숫자를 <strong>2027 프리랜서 3.3% 환급·경비 10분 점검 미니팩</strong> 엑셀 시트에 옮겨 적으면 원천징수·5월 정산·실질 시급을 10분 만에 점검할 수 있습니다.",
       "cta.settleDueWord": "추가 납부",
       "cta.settleRefundWord": "환급",
 
