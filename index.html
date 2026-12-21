@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Freelancer Tax, Hourly Rate &amp; Net Profit Calculator | Free Tool</title>
+<meta name="description" content="See what your freelance hour really pays. Estimate US self-employment, federal and state tax or Korea's 3.3% withholding and May comprehensive income tax, your true effective hourly rate after admin hours and vacation, and the hourly rate you need to hit a target net income — free, no sign-up.">
+<meta name="theme-color" content="#059669">
+<meta property="og:title" content="2027 Freelancer Tax, Hourly Rate &amp; Net Profit Calculator">
+<meta property="og:description" content="Turn gross revenue into a true after-tax hourly rate — and work backward from the net income you want. Free · No sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Ccircle cx='16' cy='16' r='8.2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 10.8V16l3.4 2.2' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f4f7fa;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #1e293b;
+  --muted: #5d6b80;
+  --muted-2: #8492a6;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --emerald: #059669;
+  --emerald-bright: #10b981;
+  --emerald-dark: #047857;
+  --emerald-deep: #064e3b;
+  --emerald-soft: #ecfdf5;
+  --emerald-line: #a7f3d0;
+  --sky: #0ea5e9;
+  --indigo: #6366f1;
+  --amber: #f59e0b;
+  --amber-dark: #d97706;
+  --violet: #8b5cf6;
+  --teal: #14b8a6;
+  --slate: #64748b;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warning-soft: #fffbeb;
+  --warning-line: #fde68a;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 34px -18px rgba(15, 23, 42, .22);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 480px at 50% -140px, rgba(16, 185, 129, .16), rgba(16, 185, 129, 0) 70%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+img, svg { max-width: 100%; }
+button { font-family: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226, 232, 240, .9);
+}
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px; flex: none;
+  background: linear-gradient(135deg, #10b981, #047857);
+  display: grid; place-items: center;
+  box-shadow: 0 6px 16px -6px rgba(5, 150, 105, .6);
+}
+.brand-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.brand-tag {
+  margin-left: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .05em;
+  color: var(--emerald-dark); background: var(--emerald-soft);
+  border: 1px solid var(--emerald-line); border-radius: 6px; padding: 1px 5px;
+  vertical-align: 1px;
+}
+.topbar-right { display: flex; align-items: center; gap: 9px; flex: none; }
+.topbar-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px; box-shadow: var(--shadow-sm); white-space: nowrap;
+}
+.topbar-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-bright); box-shadow: 0 0 0 3px rgba(16, 185, 129, .18); }
+.lang-switch {
+  display: inline-flex; padding: 3px; gap: 2px;
+  background: #eef2f6; border: 1px solid var(--line); border-radius: 10px;
+}
+.lang-btn {
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 12px; font-weight: 800; letter-spacing: .01em;
+  padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.lang-btn.is-active { background: #fff; color: var(--emerald-dark); box-shadow: 0 1px 3px rgba(15, 23, 42, .14); }
+.lang-btn:hover:not(.is-active) { color: var(--ink-2); }
+.lang-btn:focus-visible { outline: 3px solid rgba(16, 185, 129, .35); outline-offset: 1px; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 54px 0 26px; text-align: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--emerald-dark); background: var(--emerald-soft);
+  border: 1px solid var(--emerald-line); border-radius: 999px; padding: 6px 13px;
+}
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-bright); flex: none; }
+.hero h1 {
+  margin: 18px auto 0; max-width: 940px;
+  font-size: clamp(29px, 5vw, 50px); line-height: 1.13; font-weight: 800;
+  letter-spacing: -0.045em; color: #0b1220; text-wrap: balance;
+}
+.hero h1 .grad {
+  background: linear-gradient(92deg, #047857 0%, #10b981 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede {
+  margin: 16px auto 0; max-width: 700px;
+  font-size: 17px; line-height: 1.65; color: var(--muted); text-wrap: balance;
+}
+.hero-points {
+  list-style: none; margin: 20px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-2);
+}
+.hero-points li { display: inline-flex; align-items: center; gap: 7px; }
+.hero-points svg { flex: none; }
+.quick-nav {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin-top: 22px;
+}
+.quick-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 999px; text-decoration: none;
+  font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+  background: rgba(255, 255, 255, .78); border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm); transition: border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.quick-link em { font-style: normal; }
+.quick-link span {
+  display: inline-grid; place-items: center; min-width: 24px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: var(--emerald-soft); color: var(--emerald-dark);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
+}
+.quick-link:hover { border-color: var(--emerald-line); color: var(--emerald-dark); transform: translateY(-1px); }
+.quick-link:focus-visible { outline: 3px solid rgba(16, 185, 129, .35); outline-offset: 2px; }
+.quick-link-cta { background: var(--emerald-soft); border-color: var(--emerald-line); color: var(--emerald-dark); }
+
+/* ---------- Sections & cards ---------- */
+.section { padding: 30px 0 46px; scroll-margin-top: 78px; }
+.section-first { padding-top: 8px; }
+.section-head { max-width: 780px; margin: 0 auto 24px; text-align: center; }
+.section-head h2 {
+  margin: 12px 0 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.2;
+  font-weight: 800; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance;
+}
+.section-sub { margin: 10px auto 0; max-width: 710px; font-size: 15px; line-height: 1.65; color: var(--muted); text-wrap: balance; }
+.calc-grid { display: grid; grid-template-columns: 462px minmax(0, 1fr); gap: 22px; align-items: start; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.inputs-card { padding: 24px 24px 22px; min-width: 0; }
+.results-card { padding: 24px 24px 22px; min-width: 0; }
+.card-head { margin-bottom: 15px; }
+.plan-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.card-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+.card-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.live-badge {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font-size: 11.5px; font-weight: 700; color: var(--emerald-dark);
+  background: var(--emerald-soft); border: 1px solid var(--emerald-line);
+  border-radius: 999px; padding: 5px 9px; white-space: nowrap;
+}
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-bright); box-shadow: 0 0 0 3px rgba(16, 185, 129, .16); }
+
+/* ---------- Inputs ---------- */
+.form-block { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.form-block-first { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-block-title { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink-2); }
+.form-block-sub { margin: 3px 0 12px; font-size: 12px; line-height: 1.5; color: var(--muted-2); }
+.field { margin-bottom: 14px; min-width: 0; }
+.field:last-child { margin-bottom: 0; }
+.field-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); line-height: 1.35; }
+.field-hint { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted-2); }
+.field-hint.is-warn { color: #b45309; font-weight: 600; }
+.control {
+  display: flex; align-items: center; height: 48px;
+  border: 1px solid var(--line-strong); border-radius: 12px; background: #fff;
+  padding: 0 10px 0 4px; min-width: 0;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.control:hover { border-color: #94a3b8; }
+.control:focus-within { border-color: var(--emerald-bright); box-shadow: 0 0 0 4px rgba(16, 185, 129, .16); }
+.control .affix { flex: none; width: 28px; text-align: center; user-select: none; font-size: 14.5px; font-weight: 700; color: var(--muted); }
+.control .affix.suffix { width: auto; padding: 0 4px; font-size: 12px; white-space: nowrap; }
+.control input {
+  flex: 1 1 auto; min-width: 0; width: 100%; height: 100%;
+  border: 0; outline: 0; background: transparent; padding: 0 3px;
+  font: inherit; font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.control.compact { height: 42px; border-radius: 10px; }
+.control.compact input { font-size: 15px; }
+.control.compact .affix { width: 22px; font-size: 13px; }
+
+.select-wrap { position: relative; }
+.control select {
+  flex: 1 1 auto; min-width: 0; width: 100%; height: 100%;
+  border: 0; outline: 0; background: transparent; appearance: none; -webkit-appearance: none;
+  font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink);
+  padding: 0 24px 0 8px; cursor: pointer;
+}
+.select-wrap::after {
+  content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+
+.field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.field-grid-2 .field, .field-grid-3 .field { margin-bottom: 0; }
+.field-grid-2 + .field, .field + .field-grid-2, .field-grid-2 + .field-grid-2 { margin-top: 14px; }
+
+.choice-group { display: grid; gap: 6px; }
+.choice-group-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice-group-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choice-btn {
+  min-height: 44px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: #fff; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.3;
+  cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.choice-btn:hover { border-color: var(--emerald-line); color: var(--emerald-dark); }
+.choice-btn.is-active { background: var(--emerald-soft); border-color: var(--emerald-bright); color: var(--emerald-dark); box-shadow: 0 0 0 3px rgba(16, 185, 129, .1); }
+.choice-btn:focus-visible { outline: 3px solid rgba(16, 185, 129, .35); outline-offset: 1px; }
+
+.input-summary {
+  margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+  background: #f8fafc; border: 1px solid var(--line);
+  font-size: 12.5px; line-height: 1.55; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.input-summary strong { color: var(--ink-2); font-weight: 800; }
+.basis-note {
+  margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+  background: var(--emerald-soft); border: 1px solid var(--emerald-line);
+  font-size: 12px; line-height: 1.55; color: #166534;
+}
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.preset-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 8px;
+  padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all .15s ease;
+  font-variant-numeric: tabular-nums; font-family: inherit;
+}
+.preset-btn:hover { border-color: var(--emerald-line); color: var(--emerald-dark); }
+.preset-btn.is-active { background: var(--emerald-soft); border-color: var(--emerald-bright); color: var(--emerald-dark); }
+.preset-btn:focus-visible { outline: 3px solid rgba(16, 185, 129, .35); outline-offset: 1px; }
+
+.debt-actions, .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 42px; padding: 0 14px; border-radius: 11px; border: 1px solid transparent;
+  font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+  cursor: pointer; white-space: nowrap; transition: all .15s ease;
+}
+.btn:focus-visible { outline: 3px solid rgba(16, 185, 129, .35); outline-offset: 2px; }
+.btn-outline { background: #fff; border-color: var(--line-strong); color: var(--ink-2); }
+.btn-outline:hover { border-color: var(--emerald-line); color: var(--emerald-dark); }
+
+/* ---------- Results ---------- */
+.results-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.settle-hero {
+  display: flex; gap: 15px; align-items: flex-start;
+  padding: 19px 20px; margin-bottom: 14px; border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #ecfdf5 0%, #ffffff 88%);
+  border: 1px solid var(--emerald-line); box-shadow: var(--shadow-sm);
+}
+.settle-hero.is-refund { background: linear-gradient(155deg, #eff6ff 0%, #ffffff 88%); border-color: #bfdbfe; }
+.settle-hero.is-zero { background: linear-gradient(155deg, #f8fafc 0%, #ffffff 88%); border-color: var(--line-strong); }
+.settle-icon {
+  flex: none; width: 46px; height: 46px; border-radius: 13px;
+  display: grid; place-items: center; color: var(--emerald-dark);
+  background: #fff; border: 1px solid var(--emerald-line); box-shadow: var(--shadow-sm);
+}
+.settle-hero.is-refund .settle-icon { color: #1d4ed8; border-color: #bfdbfe; }
+.settle-hero.is-zero .settle-icon { color: var(--muted); border-color: var(--line); }
+.settle-body { min-width: 0; }
+.settle-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--emerald-dark); }
+.settle-hero.is-refund .settle-kicker { color: #1d4ed8; }
+.settle-hero.is-zero .settle-kicker { color: var(--muted); }
+.settle-value { margin-top: 4px; font-size: clamp(30px, 3.7vw, 43px); line-height: 1.1; font-weight: 800; letter-spacing: -0.045em; color: #064e3b; font-variant-numeric: tabular-nums; }
+.settle-hero.is-refund .settle-value { color: #1e3a8a; }
+.settle-hero.is-zero .settle-value { color: var(--ink); }
+.settle-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: var(--muted); font-variant-numeric: tabular-nums; }
+.settle-sub strong { color: var(--ink-2); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.kpi {
+  padding: 15px 16px; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm); min-width: 0;
+}
+.kpi.highlight { background: linear-gradient(155deg, #ecfdf5 0%, #ffffff 92%); border-color: var(--emerald-line); }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.kpi-value { margin-top: 5px; font-size: clamp(21px, 2.3vw, 28px); line-height: 1.15; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi.highlight .kpi-value { color: #064e3b; }
+.kpi-sub { margin-top: 5px; font-size: 11.5px; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.rate-line { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; }
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px;
+  background: #f8fafc; border: 1px solid var(--line); font-size: 11.5px; font-weight: 700;
+  color: var(--ink-2); font-variant-numeric: tabular-nums;
+}
+.stat-chip .stat-dot, .stat-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.stat-chip strong { font-weight: 800; color: var(--ink); }
+.warn-line {
+  margin: 11px 0 0; padding: 9px 12px; border-radius: 10px;
+  background: var(--warning-soft); border: 1px solid var(--warning-line);
+  font-size: 12px; font-weight: 600; line-height: 1.5; color: #92400e;
+}
+
+/* ---------- Charts ---------- */
+.charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.chart-card { padding: 22px 24px 20px; min-width: 0; }
+.chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.chart-chip {
+  flex: none; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  color: var(--muted); background: #f1f5f9; border: 1px solid var(--line); white-space: nowrap;
+}
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 6px; font-size: 11.5px; color: var(--muted); }
+.chart-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend-swatch { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-empty {
+  display: grid; place-items: center; min-height: 230px; padding: 20px; text-align: center;
+  border: 1.5px dashed var(--line-strong); border-radius: 14px; background: #fbfdfc;
+  color: var(--muted); font-size: 13px;
+}
+.chart-stats { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+.chart-foot { margin: 10px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted-2); }
+
+.donut-wrap { position: relative; width: 100%; max-width: 238px; margin: 6px auto 14px; }
+.donut-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.donut-legend { display: flex; flex-direction: column; gap: 7px; }
+.legend-row {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; align-items: center; gap: 8px;
+  padding: 8px 11px; border: 1px solid var(--line); border-radius: 11px; background: #f8fafc;
+  font-size: 12.5px; font-variant-numeric: tabular-nums;
+}
+.legend-row strong { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.legend-row .legend-pct { min-width: 48px; text-align: right; font-weight: 700; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+.legend-row .legend-label { min-width: 0; font-weight: 700; color: var(--ink-2); }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+.hours-card { margin-top: 18px; }
+.breakdown-card { margin-top: 18px; padding: 22px 24px 20px; }
+.bd-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.bd-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
+  padding: 10px 13px; border-bottom: 1px solid #eef2f6; background: #fff; font-variant-numeric: tabular-nums;
+}
+.bd-row:last-child { border-bottom: 0; }
+.bd-label { font-size: 13px; font-weight: 700; color: var(--ink-2); min-width: 0; }
+.bd-label .bd-note { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; color: var(--muted-2); line-height: 1.45; }
+.bd-amt { font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; text-align: right; }
+.bd-row.is-total { background: #f8fafc; }
+.bd-row.is-total .bd-label, .bd-row.is-total .bd-amt { font-weight: 800; color: var(--ink); }
+.bd-row.is-net { background: var(--emerald-soft); }
+.bd-row.is-net .bd-amt, .bd-row.is-net .bd-label { color: var(--emerald-deep); font-weight: 800; }
+.bd-row.is-minus .bd-amt { color: #334155; }
+.bd-row.is-section { background: #f1f5f9; padding: 7px 13px; }
+.bd-row.is-section .bd-label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* SVG text styles */
+.axis-label { font-family: var(--font-sans); font-size: 10.5px; fill: #8492a6; font-weight: 600; }
+.axis-label-strong { font-family: var(--font-sans); font-size: 10.5px; fill: #1e293b; font-weight: 800; }
+.grid-line { stroke: #e2e8f0; stroke-width: 1; }
+.baseline { stroke: #cbd5e1; stroke-width: 1.2; }
+.bar-total { font-family: var(--font-sans); font-size: 10.5px; fill: #1e293b; font-weight: 800; }
+.donut-big { font-family: var(--font-sans); font-size: 34px; fill: #0f172a; font-weight: 800; letter-spacing: -0.04em; }
+.donut-small { font-family: var(--font-sans); font-size: 10.5px; fill: #5d6b80; font-weight: 700; letter-spacing: .04em; }
+.donut-empty { font-family: var(--font-sans); font-size: 12px; fill: #8492a6; font-weight: 600; }
+.point-label { font-family: var(--font-sans); font-size: 11px; fill: #064e3b; font-weight: 800; }
+
+/* ---------- Target ---------- */
+.target-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.target-input-card, .target-result-card { padding: 22px 22px 20px; min-width: 0; }
+.target-result-card { background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 72%); border-color: var(--emerald-line); }
+.target-input-card .field-label { margin-top: 14px; }
+.small-kicker { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--emerald-dark); }
+.target-rate { margin-top: 4px; font-size: clamp(32px, 4.2vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -0.045em; color: #064e3b; font-variant-numeric: tabular-nums; }
+.target-sub { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); font-variant-numeric: tabular-nums; }
+.target-rows { margin-top: 14px; display: grid; gap: 8px; }
+.trow {
+  display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  padding: 9px 11px; background: rgba(255, 255, 255, .78); border: 1px solid var(--line); border-radius: 11px;
+}
+.trow-label { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.4; min-width: 0; }
+.trow-label em { display: block; font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted-2); margin-top: 1px; }
+.trow-value { font-size: 14.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.target-note { margin: 12px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted-2); }
+.target-steps { margin: 16px 0 0; padding: 12px 13px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line); }
+.target-steps h4 { margin: 0 0 7px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.target-steps ol { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.target-steps li { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.target-steps li::marker { color: var(--emerald-bright); font-weight: 800; }
+
+/* ---------- Method ---------- */
+.method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.method-card { padding: 20px 21px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); min-width: 0; }
+.method-num { display: inline-grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--emerald-soft); border: 1px solid var(--emerald-line); color: var(--emerald-dark); font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.method-card h3 { margin: 12px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -0.025em; }
+.method-card p { margin: 7px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.formula {
+  display: block; margin-top: 11px; padding: 10px 12px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid var(--line); color: #334155;
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; white-space: normal; overflow-wrap: anywhere;
+}
+.assumption-box {
+  margin-top: 18px; padding: 22px 24px 20px; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.assumption-box h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.assumption-box ul { margin: 10px 0 0; padding-left: 19px; display: grid; gap: 7px; }
+.assumption-box li { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.assumption-box li::marker { color: var(--emerald-bright); }
+.disclaimer {
+  margin-top: 14px; padding: 15px 17px; border-radius: var(--radius-md);
+  background: #f8fafc; border: 1px solid var(--line); font-size: 12px; line-height: 1.65; color: var(--muted);
+}
+.disclaimer strong { color: var(--ink-2); }
+
+/* ---------- CTA ---------- */
+.cta-section { padding-top: 18px; padding-bottom: 54px; }
+.cta-card {
+  position: relative; overflow: hidden; border-radius: var(--radius-lg); color: #cbd5e1;
+  background: linear-gradient(150deg, #0b1220 0%, #0f172a 55%, #064e3b 145%);
+  border: 1px solid rgba(16, 185, 129, .28);
+  box-shadow: 0 22px 50px -24px rgba(2, 44, 34, .7);
+}
+.cta-card::before {
+  content: ""; position: absolute; width: 440px; height: 440px; right: -150px; top: -210px;
+  background: radial-gradient(circle, rgba(16, 185, 129, .4) 0%, rgba(16, 185, 129, 0) 65%); pointer-events: none;
+}
+.cta-card::after {
+  content: ""; position: absolute; width: 340px; height: 340px; left: -190px; bottom: -230px;
+  background: radial-gradient(circle, rgba(14, 165, 233, .18) 0%, rgba(14, 165, 233, 0) 68%); pointer-events: none;
+}
+.cta-body { position: relative; z-index: 1; padding: 30px 32px 26px; }
+.cta-kicker {
+  display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6ee7b7;
+}
+.cta-kicker::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: #34d399; }
+.cta-title { margin: 0; max-width: 820px; font-size: clamp(22px, 3.2vw, 31px); line-height: 1.25; font-weight: 800; letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
+.cta-title .cta-badge { display: inline-block; vertical-align: middle; margin-left: 7px; padding: 3px 9px; border-radius: 999px; background: rgba(16, 185, 129, .18); border: 1px solid rgba(110, 231, 183, .35); color: #6ee7b7; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.cta-copy { margin: 11px 0 0; max-width: 860px; font-size: 14px; line-height: 1.7; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.cta-copy strong { color: #fff; font-weight: 800; }
+.cta-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; max-width: 900px; }
+.cta-list li { position: relative; padding-left: 23px; font-size: 12.5px; line-height: 1.55; color: #cbd5e1; }
+.cta-list li svg { position: absolute; left: 0; top: 2px; }
+.cta-actions { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; max-width: 680px; margin-top: 20px; }
+.cta-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 13px 18px; border-radius: 13px;
+  background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none;
+  font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; text-align: center;
+  box-shadow: 0 12px 26px -12px rgba(16, 185, 129, .75);
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.cta-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.cta-btn svg { flex: none; }
+.cta-btn:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+.cta-btn.cta-btn-secondary { background: rgba(255, 255, 255, .06); border: 1px solid rgba(203, 213, 225, .3); box-shadow: none; }
+.cta-btn.cta-btn-secondary:hover { background: rgba(255, 255, 255, .12); border-color: rgba(110, 231, 183, .55); }
+.cta-foot { margin: 13px 0 0; font-size: 11.5px; line-height: 1.55; color: #94a3b8; }
+.cta-foot-links { margin-top: 6px; }
+.cta-store-link { color: #94a3b8; text-decoration: underline; text-underline-offset: 2px; }
+.cta-store-link:hover { color: #6ee7b7; }
+.cta-store-link:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 20px 0 28px; background: rgba(255, 255, 255, .45); }
+.footer-inner { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.footer-brand { font-weight: 800; color: var(--ink-2); letter-spacing: -0.02em; }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1041px) {
+  .results-card { position: sticky; top: 78px; }
+}
+@media (max-width: 1040px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .charts-grid { grid-template-columns: 1fr; }
+  .target-grid { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 40px 0 20px; }
+  .hero-points { gap: 7px 15px; font-size: 12.5px; }
+  .section { padding: 24px 0 38px; }
+  .inputs-card, .results-card, .chart-card, .breakdown-card, .target-input-card, .target-result-card { padding: 18px 16px 16px; }
+  .plan-card-head .live-badge { display: none; }
+  .results-head .live-badge { display: none; }
+  .settle-hero { padding: 16px 15px; gap: 12px; }
+  .settle-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .bd-row { padding: 9px 10px; gap: 8px; }
+  .bd-label { font-size: 12px; }
+  .bd-amt { font-size: 12.5px; }
+  .trow { padding: 8px 9px; }
+  .trow-label { font-size: 11.5px; }
+  .trow-value { font-size: 13px; }
+  .cta-body { padding: 24px 20px 22px; }
+  .cta-list { grid-template-columns: 1fr; }
+  .cta-actions { grid-template-columns: 1fr; }
+  .assumption-box { padding: 19px 18px 17px; }
+  .topbar-pill { display: none; }
+}
+@media (max-width: 760px) {
+  .hours-card .axis-label,
+  .hours-card .point-label { font-size: 26px; }
+  .chart-wrap-sq .axis-label,
+  .chart-wrap-sq .axis-label-strong { font-size: 14px; }
+  .chart-wrap-sq .bar-total { font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-value { font-size: 26px; }
+  .field-grid-3 { grid-template-columns: 1fr; }
+  .field-grid-2 { grid-template-columns: 1fr 1fr; }
+  .choice-btn { font-size: 11.5px; padding: 6px 5px; }
+  .legend-row { grid-template-columns: 10px minmax(0, 1fr) auto; }
+  .legend-row .legend-pct { display: none; }
+}
+@media (max-width: 480px) {
+  .brand-name { font-size: 15px; }
+  .hero h1 { letter-spacing: -0.04em; }
+  .cta-title .cta-badge { display: table; margin: 7px 0 0; }
+  .footer-inner { flex-direction: column; }
+  .lang-btn { padding: 5px 8px; }
+  .field-grid-2 { grid-template-columns: 1fr; }
+  .settle-value { font-size: 28px; }
+  .target-rate { font-size: 32px; }
+}
+@media (max-width: 360px) {
+  .container { padding: 0 14px; }
+  .brand-name { font-size: 14px; }
+  .kpi-value { font-size: 23px; }
+  .lang-btn { padding: 4px 7px; font-size: 11.5px; }
+  .settle-value { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="Freelance True Rate 2027 home" data-i18n-aria="top.homeAria">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 2"/></svg>
+      </span>
+      <span class="brand-name"><span data-i18n="top.brand">Freelance True Rate</span><span class="brand-tag">2027</span></span>
+    </a>
+    <div class="topbar-right">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language" data-i18n-aria="top.langAria">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+      </div>
+      <span class="topbar-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="top.pill">Free · No sign-up</span></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">2027 Edition · Free Freelancer Tax, Rate &amp; Profit Calculator</span></span>
+      <h1><span data-i18n="hero.titleA">Know what your freelance hour</span> <span class="grad" data-i18n="hero.titleB">really pays</span> <span data-i18n="hero.titleC">— after tax.</span></h1>
+      <p class="lede" data-i18n="hero.lede">Enter your revenue, expenses and the hours you actually work. See the tax you owe, what you truly keep per hour, and the rate you need to charge to hit the net income you want.</p>
+      <ul class="hero-points">
+        <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#d1fae5"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.point1">Self-employment, federal &amp; state tax estimate</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#d1fae5"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.point2">True hourly rate after admin hours &amp; vacation</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#d1fae5"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.point3">Target net income → required hourly rate</span></li>
+      </ul>
+      <nav class="quick-nav" aria-label="Quick navigation" data-i18n-aria="hero.navAria">
+        <a class="quick-link" href="#calc"><span>01</span><em data-i18n="nav.calc">Income &amp; hours</em></a>
+        <a class="quick-link" href="#charts"><span>02</span><em data-i18n="nav.charts">Charts &amp; breakdown</em></a>
+        <a class="quick-link" href="#target"><span>03</span><em data-i18n="nav.target">Target rate</em></a>
+        <a class="quick-link" href="#method"><span>04</span><em data-i18n="nav.method">How it works</em></a>
+        <a class="quick-link quick-link-cta" href="#cta"><span>★</span><em data-i18n="nav.cta">2027 Hub</em></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 01 · CALCULATOR ================= -->
+  <section class="section section-first" id="calc" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="calc.eyebrow">STEP 01 · Your income &amp; hours</span></span>
+        <h2 id="calc-title" data-i18n="calc.title">Enter your revenue, expenses and working hours</h2>
+        <p class="section-sub" data-i18n="calc.sub">Every field is editable and everything recalculates live in your browser. Switch between the US freelancer model and Korea's 3.3% withholding model with the EN / 한국어 toggle at the top.</p>
+      </div>
+
+      <div class="calc-grid">
+        <form class="card inputs-card" id="calc-form" autocomplete="off" novalidate>
+          <div class="plan-card-head card-head">
+            <div>
+              <h3 class="card-title" data-i18n="calc.cardTitle">Your year in numbers</h3>
+              <p class="card-sub" data-i18n="calc.cardSub">Edit any field — results, charts and the target rate update instantly.</p>
+            </div>
+            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="calc.live">Live</span></span>
+          </div>
+
+          <div class="form-block form-block-first">
+            <h4 class="form-block-title" data-i18n="calc.blockIncome">Income &amp; expenses</h4>
+            <p class="form-block-sub" data-i18n="calc.blockIncomeSub">Annual figures, before tax.</p>
+
+            <div class="field">
+              <label class="field-label" for="input-gross" data-i18n="field.gross.label">Gross revenue (annual)</label>
+              <div class="control"><span class="affix" data-money-affix>$</span><input id="input-gross" name="gross" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="120,000" aria-describedby="gross-hint"></div>
+              <p class="field-hint" id="gross-hint" data-i18n="field.gross.hint">Everything you invoice before expenses and tax.</p>
+            </div>
+
+            <!-- EN-only fields -->
+            <div id="en-fields">
+              <div class="field">
+                <label class="field-label" for="input-expenses" data-i18n="field.expenses.label">Business expenses (annual)</label>
+                <div class="control"><span class="affix" data-money-affix>$</span><input id="input-expenses" name="expenses" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="18,000" aria-describedby="expenses-hint"></div>
+                <p class="field-hint" id="expenses-hint" data-i18n="field.expenses.hint">Software, hardware, contractors, home office, marketing — ordinary and necessary costs.</p>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="filing-label" data-i18n="field.filing.label">Filing status</span>
+                <div class="choice-group choice-group-3" id="filing-status" role="group" aria-labelledby="filing-label">
+                  <button type="button" class="choice-btn is-active" data-status="single" aria-pressed="true" data-i18n="filing.single">Single</button>
+                  <button type="button" class="choice-btn" data-status="mfj" aria-pressed="false" data-i18n="filing.mfj">Married filing jointly</button>
+                  <button type="button" class="choice-btn" data-status="hoh" aria-pressed="false" data-i18n="filing.hoh">Head of household</button>
+                </div>
+                <p class="field-hint" id="std-deduction-note">Standard deduction: $16,100 — 2026 IRS tables (estimate for 2027).</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="input-state-rate" data-i18n="field.state.label">State income tax rate</label>
+                <div class="control"><input id="input-state-rate" name="state_rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" aria-describedby="state-hint"><span class="affix suffix" aria-hidden="true">%</span></div>
+                <p class="field-hint" id="state-hint" data-i18n="field.state.hint">Flat estimate applied to net profit. Use 0% for no-income-tax states or outside the US.</p>
+              </div>
+            </div>
+
+            <!-- KO-only fields -->
+            <div id="ko-fields" hidden>
+              <div class="field">
+                <span class="field-label" id="expense-mode-label" data-i18n="ko.expenseMode.label">필요경비 계산 방식</span>
+                <div class="choice-group choice-group-2" id="expense-mode" role="group" aria-labelledby="expense-mode-label">
+                  <button type="button" class="choice-btn is-active" data-mode="simple" aria-pressed="true" data-i18n="ko.expenseMode.simple">단순경비율</button>
+                  <button type="button" class="choice-btn" data-mode="actual" aria-pressed="false" data-i18n="ko.expenseMode.actual">실제경비</button>
+                </div>
+              </div>
+
+              <div id="simple-expense-fields">
+                <div class="field">
+                  <label class="field-label" for="input-industry" data-i18n="ko.industry.label">업종 (인적용역 940)</label>
+                  <div class="control select-wrap"><select id="input-industry" name="industry" aria-describedby="industry-hint"></select></div>
+                  <p class="field-hint" id="industry-hint" data-i18n="ko.industry.hint">인적용역 단순경비율은 연 4,000만 원까지 기본율, 초과분은 초과율을 적용합니다. (2025년 귀속 국세청 고시 기준)</p>
+                </div>
+                <div class="field-grid-2" id="custom-rate-fields" hidden>
+                  <div class="field">
+                    <label class="field-label" for="input-custom-base" data-i18n="ko.custom.base">기본율 (4,000만 원 이하)</label>
+                    <div class="control compact"><input id="input-custom-base" name="custom_base" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="64.1"><span class="affix suffix" aria-hidden="true">%</span></div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="input-custom-excess" data-i18n="ko.custom.excess">초과율 (4,000만 원 초과분)</label>
+                    <div class="control compact"><input id="input-custom-excess" name="custom_excess" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="49.7"><span class="affix suffix" aria-hidden="true">%</span></div>
+                  </div>
+                </div>
+                <div class="input-summary" id="simple-expense-note"></div>
+              </div>
+
+              <div id="actual-expense-fields" hidden>
+                <div class="field">
+                  <label class="field-label" for="input-actual-expenses" data-i18n="ko.actual.label">실제 필요경비 (연간)</label>
+                  <div class="control"><span class="affix" data-money-affix>₩</span><input id="input-actual-expenses" name="actual_expenses" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="12,000,000" aria-describedby="actual-hint"></div>
+                  <p class="field-hint" id="actual-hint" data-i18n="ko.actual.hint">세금계산서·카드 영수증 등으로 증빙한 사업 경비. 장부를 쓰지 않으면 단순경비율이 유리할 수 있습니다.</p>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label class="field-label" for="input-dependents" data-i18n="ko.dependents.label">부양가족 수 (본인 포함)</label>
+                  <div class="control"><input id="input-dependents" name="dependents" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="1" aria-describedby="dependents-hint"><span class="affix suffix" aria-hidden="true" data-i18n="ko.dependents.unit">명</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="input-extra-deduction" data-i18n="ko.extraDeduction.label">추가 소득공제 (연)</label>
+                  <div class="control"><span class="affix" data-money-affix>₩</span><input id="input-extra-deduction" name="extra_deduction" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="0"></div>
+                </div>
+              </div>
+              <p class="field-hint" id="dependents-hint" data-i18n="ko.dependents.hint">기본공제 1인당 연 150만 원(본인 포함). 추가 소득공제에는 국민연금·건강보험료 본인 부담분, 노란우산공제 등을 적으세요. 없으면 0.</p>
+              <div class="basis-note" data-i18n="ko.basisNote">3.3% 원천징수(소득세 3% + 지방소득세 0.3%)는 총수입에서 자동으로 계산해 이미 낸 세금으로 차감합니다.</div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <h4 class="form-block-title" data-i18n="hours.title">Working hours</h4>
+            <p class="form-block-sub" data-i18n="hours.sub">Used to turn your profit into a true hourly rate. Count the admin hours you don't bill, and the weeks you take off.</p>
+            <div class="field-grid-3">
+              <div class="field">
+                <label class="field-label" for="input-billable" data-i18n="hours.billable">Billable hours / week</label>
+                <div class="control compact"><input id="input-billable" name="billable" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="25"><span class="affix suffix" aria-hidden="true" data-i18n="unit.hoursWeek">h/wk</span></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="input-admin" data-i18n="hours.admin">Non-billable admin / week</label>
+                <div class="control compact"><input id="input-admin" name="admin" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="10"><span class="affix suffix" aria-hidden="true" data-i18n="unit.hoursWeek">h/wk</span></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="input-vacation" data-i18n="hours.vacation">Weeks off / year</label>
+                <div class="control compact"><input id="input-vacation" name="vacation" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="4"><span class="affix suffix" aria-hidden="true" data-i18n="unit.weeks">wks</span></div>
+              </div>
+            </div>
+            <div class="input-summary" id="hours-note"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="sample-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+              <span data-i18n="calc.sampleBtn">Reset to sample values</span>
+            </button>
+          </div>
+        </form>
+
+        <aside class="card results-card" id="results" aria-live="polite">
+          <div class="results-head">
+            <div>
+              <h3 class="card-title" data-i18n="results.cardTitle">Your real numbers</h3>
+              <p class="card-sub" data-i18n="results.cardSub">Estimated from the figures on the left — updates as you type.</p>
+            </div>
+            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="results.badge">2027 estimate</span></span>
+          </div>
+
+          <div class="settle-hero" id="settle-hero">
+            <div class="settle-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.4M16 3.2v3.4"/></svg>
+            </div>
+            <div class="settle-body">
+              <div class="settle-kicker" id="settle-kicker">—</div>
+              <div class="settle-value" id="settle-value">—</div>
+              <div class="settle-sub" id="settle-sub"></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <div class="kpi highlight">
+              <div class="kpi-label" data-i18n="kpi.rate.label">True hourly rate</div>
+              <div class="kpi-value" id="kpi-rate">—</div>
+              <div class="kpi-sub" id="kpi-rate-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="kpi.net.label">Net profit (after tax)</div>
+              <div class="kpi-value" id="kpi-net">—</div>
+              <div class="kpi-sub" id="kpi-net-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="kpi.tax.label">Estimated tax (annual)</div>
+              <div class="kpi-value" id="kpi-tax">—</div>
+              <div class="kpi-sub" id="kpi-tax-sub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="kpi.eff.label">Effective tax rate</div>
+              <div class="kpi-value" id="kpi-eff">—</div>
+              <div class="kpi-sub" id="kpi-eff-sub">—</div>
+            </div>
+          </div>
+          <div class="rate-line" id="rate-line"></div>
+          <p class="warn-line" id="hours-warn" hidden data-i18n="results.hoursWarn">Add billable or admin hours above to see an hourly rate.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 · CHARTS & BREAKDOWN ================= -->
+  <section class="section" id="charts" aria-labelledby="charts-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="charts.eyebrow">STEP 02 · Visualized</span></span>
+        <h2 id="charts-title" data-i18n="charts.title">Where your revenue goes — and what to set aside</h2>
+        <p class="section-sub" data-i18n="charts.sub">Three views: how gross revenue splits between expenses, taxes and you; how much tax to reserve each quarter; and how your true hourly rate moves with billable hours.</p>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="card-title" data-i18n="donut.title">Revenue breakdown</h3>
+              <p class="card-sub" data-i18n="donut.sub">Gross revenue split into business expenses, taxes and your after-tax profit.</p>
+            </div>
+            <span class="chart-chip" data-i18n="donut.chip">Annual</span>
+          </div>
+          <div class="donut-wrap"><svg id="donut-chart" viewBox="0 0 220 220" role="img" aria-label="Revenue breakdown donut chart" data-i18n-aria="donut.aria"></svg></div>
+          <div class="donut-legend" id="donut-legend"></div>
+          <p class="chart-foot" data-i18n="donut.foot">Share of gross revenue. Expenses are capped at gross revenue; taxes are the estimated annual tax from the step above.</p>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="card-title" data-i18n="quarter.title">Quarterly tax reserve</h3>
+              <p class="card-sub" data-i18n="quarter.sub">What each quarter's tax bill looks like — and what to put aside before it is due.</p>
+            </div>
+            <span class="chart-chip" data-i18n="quarter.chip">Per quarter</span>
+          </div>
+          <div class="chart-legend" id="quarter-legend"></div>
+          <div class="chart-wrap chart-wrap-sq"><svg id="quarter-chart" viewBox="0 0 460 262" role="img" aria-label="Quarterly tax reserve chart" data-i18n-aria="quarter.aria"></svg></div>
+          <div class="chart-stats" id="quarter-stats"></div>
+          <p class="chart-foot" data-i18n="quarter.foot">US: four equal estimated-tax payments (IRS Form 1040-ES) covering self-employment, federal and state tax. Korea: the 3.3% already withheld each quarter plus 1/4 of the expected May balance.</p>
+        </article>
+      </div>
+
+      <article class="card chart-card hours-card">
+        <div class="chart-head">
+          <div>
+            <h3 class="card-title" data-i18n="hoursChart.title">True hourly rate vs billable hours</h3>
+            <p class="card-sub" data-i18n="hoursChart.sub">If you keep your current billable rate and change how many hours a week you bill, this is what your hour really keeps.</p>
+          </div>
+          <span class="chart-chip" data-i18n="hoursChart.chip">Sensitivity</span>
+        </div>
+        <div class="chart-legend">
+          <span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#059669"></span><span data-i18n="hoursChart.legend">True hourly rate (after tax)</span></span>
+          <span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#0f172a;border-radius:50%"></span><span data-i18n="hoursChart.marker">You today</span></span>
+        </div>
+        <div class="chart-wrap chart-wrap-tall"><svg id="hours-chart" viewBox="0 0 820 300" role="img" aria-label="True hourly rate vs billable hours chart" data-i18n-aria="hoursChart.aria"></svg></div>
+        <div class="chart-stats" id="hours-stats"></div>
+        <p class="chart-foot" data-i18n="hoursChart.foot">Holds your implied billable rate constant: more billable hours scale revenue and tax together, while non-billable admin hours grow with them.</p>
+      </article>
+
+      <article class="card breakdown-card">
+        <div class="chart-head">
+          <div>
+            <h3 class="card-title" data-i18n="breakdown.title">Line-by-line breakdown</h3>
+            <p class="card-sub" data-i18n="breakdown.sub">Every step from gross revenue to your after-tax profit and true hourly rate.</p>
+          </div>
+          <span class="chart-chip" data-i18n="breakdown.chip">Step by step</span>
+        </div>
+        <div class="bd-list" id="breakdown-body" role="table" aria-label="Line-by-line breakdown" data-i18n-aria="breakdown.aria"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 03 · TARGET RATE ================= -->
+  <section class="section" id="target" aria-labelledby="target-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="target.eyebrow">STEP 03 · Work backward from your goal</span></span>
+        <h2 id="target-title" data-i18n="target.title">Target net income → required hourly rate</h2>
+        <p class="section-sub" data-i18n="target.sub">Pick the after-tax profit you want to keep this year. The calculator solves for the gross revenue you need and turns it into the hourly rate to charge.</p>
+      </div>
+
+      <div class="target-grid">
+        <div class="card target-input-card">
+          <h3 class="card-title" data-i18n="target.cardTitle">Your target take-home</h3>
+          <p class="card-sub" data-i18n="target.cardSub">Annual profit after expenses and tax — what actually lands in your pocket.</p>
+          <label class="field-label" for="input-target" data-i18n="target.label">Target net income (annual, after tax)</label>
+          <div class="control"><span class="affix" data-money-affix>$</span><input id="input-target" name="target" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="75,000"></div>
+          <div class="preset-row" id="target-presets" role="group" aria-label="Target presets" data-i18n-aria="target.presetsAria"></div>
+          <div class="input-summary" id="target-now"></div>
+          <div class="target-steps">
+            <h4 data-i18n="target.stepsTitle">How the target is solved</h4>
+            <ol>
+              <li data-i18n="target.step1">Start from the after-tax profit you want to keep this year.</li>
+              <li data-i18n="target.step2">Recalculate your full tax stack at each revenue level until after-tax profit matches the target.</li>
+              <li data-i18n="target.step3">Divide the required revenue by your annual billable hours to get the rate to charge.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card target-result-card" aria-live="polite">
+          <div class="small-kicker" data-i18n="target.resultKicker">Required hourly rate</div>
+          <div class="target-rate" id="target-rate">—</div>
+          <p class="target-sub" id="target-rate-sub"></p>
+          <div class="target-rows" id="target-rows"></div>
+          <p class="target-note" data-i18n="target.note">Solved by recalculating your full tax stack at each revenue level until after-tax net profit reaches the target.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 · METHOD ================= -->
+  <section class="section" id="method" aria-labelledby="method-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="method.eyebrow">How it works</span></span>
+        <h2 id="method-title" data-i18n="method.title">Simple math, transparent assumptions</h2>
+        <p class="section-sub" data-i18n="method.sub">Here is exactly how each number is calculated, so you can judge how well it fits your situation.</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="method-num">01</span>
+          <h3 data-i18n="method.card1Title">Self-employment tax</h3>
+          <p data-i18n="method.card1Text">Your net profit (revenue minus expenses) is multiplied by 92.35% to get the Social Security and Medicare base. Social Security is 12.4% up to the annual wage base and Medicare is 2.9% on all of it — 15.3% combined for most freelancers. Half of the self-employment tax is deductible.</p>
+          <code class="formula" data-i18n="method.card1Formula">SE tax = (net profit × 92.35% × 12.4%, capped) + (net profit × 92.35% × 2.9%)</code>
+        </article>
+        <article class="method-card">
+          <span class="method-num">02</span>
+          <h3 data-i18n="method.card2Title">Federal &amp; state income tax</h3>
+          <p data-i18n="method.card2Text">Subtract the half self-employment tax deduction and your standard deduction from net profit to get taxable income. The 2026 federal brackets (10%–37%) are applied by bracket. State tax is a flat estimate on net profit at the rate you enter.</p>
+          <code class="formula" data-i18n="method.card2Formula">Taxable income = net profit − half SE tax − standard deduction</code>
+        </article>
+        <article class="method-card">
+          <span class="method-num">03</span>
+          <h3 data-i18n="method.card3Title">True hourly rate &amp; target rate</h3>
+          <p data-i18n="method.card3Text">True hourly rate is your after-tax profit divided by every hour you work — billable plus admin hours, across the weeks you actually work. The target rate runs that calculation in reverse: it finds the gross revenue where after-tax profit equals your target, then divides by billable hours.</p>
+          <code class="formula" data-i18n="method.card3Formula">True rate = after-tax profit ÷ ((billable + admin h/wk) × (52 − weeks off))</code>
+        </article>
+      </div>
+
+      <div class="assumption-box">
+        <h3 data-i18n="method.assumeTitle">Transparent assumptions &amp; limits</h3>
+        <ul>
+          <li data-i18n="method.li1">US mode uses 2026 federal tax brackets, standard deductions ($16,100 single / $32,200 married filing jointly / $24,150 head of household) and a $184,500 Social Security wage base, all published by the IRS and SSA for tax year 2026. 2027 tables are usually released in late 2026 — update the constants in the code when they are.</li>
+          <li data-i18n="method.li2">US mode assumes you are a sole proprietor with only this freelance income. It does not include the 20% qualified business income deduction, the 0.9% Additional Medicare Tax, self-employed health insurance, retirement contributions, itemized deductions, credits or other household income. State tax is a flat percentage of net profit, not a state's actual bracket system.</li>
+          <li data-i18n="method.li3">Quarterly due dates shown are April 15, June 15, September 15 and January 18, 2028 (the January 15, 2028 due date falls on a Saturday before the Martin Luther King Jr. Day holiday). The annual safe-harbor rules and prior-year withholding are not modeled.</li>
+          <li data-i18n="method.li4">Korea mode estimates business income (사업소득) only. Simple expense rates (단순경비율) for human-services income codes 940*** come from the NTS notice for tax year 2025 (국세청 고시 제2026-14호, March 30, 2026): the base rate applies up to 40 million won of revenue and the excess rate above it. The 2026 tax-year notice is expected in March 2027.</li>
+          <li data-i18n="method.li5">Korea mode applies the comprehensive income tax brackets (6%–45%) and 10% local income tax on income tax, the 1.5 million won basic deduction per person (including yourself) and any extra deduction you enter. Tax credits (standard credit, child, pension, medical), other income types, VAT, business registration status and amended prior-year data are not included.</li>
+          <li data-i18n="method.li6">3.3% withholding is calculated as 3.3% of gross revenue (3% income tax + 0.3% local income tax) and credited against the annual tax; the May settlement is the estimated annual tax minus the withholding. If your clients do not withhold (e.g. overseas clients), add that as extra deduction or treat the withholding figure as the amount you should still reserve.</li>
+          <li data-i18n="method.li7">The true hourly rate and target calculations assume that all hours and working weeks stay constant when revenue changes. The rate-vs-hours chart scales revenue at your current implied billable rate (gross revenue ÷ annual billable hours).</li>
+          <li data-i18n="method.li8">All inputs stay in this browser — nothing is sent anywhere. This is an educational estimation tool, not tax, legal or financial advice. Confirm with a qualified tax professional before acting.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <strong data-i18n="method.disclaimerTitle">Please note.</strong> <span data-i18n="method.disclaimer">This calculator is not tax, legal or financial advice. Brackets, rates, expense ratios and deductions depend on your situation, jurisdiction and changes in law; real results will differ. Tax rules change — check the IRS, your state, or the Korean National Tax Service (홈택스) / a qualified tax professional before filing or pricing decisions.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section cta-section" id="cta" aria-labelledby="cta-title">
+    <div class="container">
+      <aside class="cta-card">
+        <div class="cta-body">
+          <span class="cta-kicker" data-i18n="cta.kicker">2027 Freelancer Business Hub · Next step</span>
+          <h2 class="cta-title" id="cta-title"><span data-i18n="cta.title">Turn this year's numbers into a hub you update every month</span> <span class="cta-badge" data-i18n="cta.badge">2027 Edition</span></h2>
+          <p class="cta-copy" id="cta-copy"></p>
+          <ul class="cta-list">
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(16,185,129,.25)" stroke="rgba(110,231,183,.6)"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta.li1">7-tab Excel &amp; Google Sheets hub: income log (200 rows), expense log, tax reserve, client CRM and SaaS subscriptions</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(16,185,129,.25)" stroke="rgba(110,231,183,.6)"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta.li2">Tax reserve tracker with quarterly status and automatic top-up amounts</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(16,185,129,.25)" stroke="rgba(110,231,183,.6)"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta.li3">8-page playbook: pricing formula, quarterly tax checklist, invoice &amp; follow-up routine</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(16,185,129,.25)" stroke="rgba(110,231,183,.6)"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta.li4">Excel 2016+ · Google Sheets · LibreOffice Calc — no macros, no subscription</span></li>
+          </ul>
+          <div class="cta-actions">
+            <a class="cta-btn" id="cta-primary" href="https://ranghey.gumroad.com/l/2027-freelancer-business-hub" target="_blank" rel="noopener noreferrer">
+              <span id="cta-primary-label">Get the 2027 Hub — $12 on Gumroad</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="cta-btn cta-btn-secondary" id="cta-secondary" href="https://ctee.kr/item/store/129853" target="_blank" rel="noopener noreferrer">
+              <span id="cta-secondary-label">Korean edition on Ctee</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p class="cta-foot" id="cta-foot"></p>
+          <p class="cta-foot cta-foot-links">
+            <a class="cta-store-link" id="cta-store-link" href="https://ctee.kr/place/samsdata" target="_blank" rel="noopener noreferrer">See all products in the samsdata store</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="footer-brand" data-i18n="footer.brand">Freelance True Rate 2027</span>
+    <span data-i18n="footer.note">Free · No sign-up · All calculations run in your browser and nothing you enter is sent anywhere. Not tax advice.</span>
+  </div>
+</footer>
+
+<script id="calc-core">
+/* ==========================================================================
+   2027 Freelancer Tax, Hourly Rate & Net Profit Calculator
+   PRODUCT LINKS (single edit point for the CTA banner)
+   - gumroad   : 2027 Side-Hustle & Freelancer Business Hub (English, $12)
+   - ctee      : 2027 프리랜서·사이드허슬 비즈니스 허브 (Korean item on Ctee, 12,900원)
+   - cteeStore : 샘즈데이터 스토어 storefront (fallback / "all products")
+   ========================================================================== */
+const PRODUCT_LINKS = {
+  gumroad: "https://ranghey.gumroad.com/l/2027-freelancer-business-hub",
+  ctee: "https://ctee.kr/item/store/129853",
+  cteeStore: "https://ctee.kr/place/samsdata"
+};
+
+/* ==========================================================================
+   Tax parameter tables (estimate constants — update when new tables publish)
+   ========================================================================== */
+const US = Object.freeze({
+  TAX_YEAR: 2026,
+  STANDARD_DEDUCTION: Object.freeze({ single: 16100, mfj: 32200, hoh: 24150 }),
+  BRACKETS: Object.freeze({
+    // [upper bound of bracket, marginal rate] — IRS Rev. Proc. 2025-32 (tax year 2026)
+    single: Object.freeze([[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]]),
+    mfj: Object.freeze([[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]]),
+    hoh: Object.freeze([[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]])
+  }),
+  SE_NET_FACTOR: 0.9235,
+  SS_RATE: 0.124,
+  MEDICARE_RATE: 0.029,
+  SE_RATE: 0.153,
+  SS_WAGE_BASE: 184500, // SSA maximum taxable earnings for Social Security, tax year 2026
+  MAX_STATE_RATE: 20
+});
+
+const KR = Object.freeze({
+  // Comprehensive income tax brackets — 소득세법 제55조 (same table for tax year 2023–2026)
+  BRACKETS: Object.freeze([
+    { upTo: 14000000, rate: 0.06, deduction: 0 },
+    { upTo: 50000000, rate: 0.15, deduction: 1260000 },
+    { upTo: 88000000, rate: 0.24, deduction: 5760000 },
+    { upTo: 150000000, rate: 0.35, deduction: 15440000 },
+    { upTo: 300000000, rate: 0.38, deduction: 19940000 },
+    { upTo: 500000000, rate: 0.40, deduction: 25940000 },
+    { upTo: 1000000000, rate: 0.42, deduction: 35940000 },
+    { upTo: Infinity, rate: 0.45, deduction: 65940000 }
+  ]),
+  LOCAL_TAX_RATE: 0.10,            // 개인지방소득세 = 소득세의 10%
+  WITHHOLDING_RATE: 0.033,         // 3.3% = 소득세 3% + 지방소득세 0.3%
+  WITHHOLDING_INCOME_RATE: 0.03,
+  WITHHOLDING_LOCAL_RATE: 0.003,
+  BASIC_DEDUCTION_PER_PERSON: 1500000, // 기본공제 1인당 150만 원 (본인 포함)
+  SIMPLE_THRESHOLD: 40000000,      // 인적용역 940***: 첫 4,000만 원까지 기본율, 초과분은 초과율
+  MAX_DEPENDENTS: 10,
+  INDUSTRIES: Object.freeze([
+    // 단순경비율 — 2025년 귀속 경비율 고시 (국세청 고시 제2026-14호, 2026. 3. 30.)
+    Object.freeze({ id: "programmer", code: "940909", base: 0.641, excess: 0.497, nameEn: "Computer programmer", nameKo: "컴퓨터프로그래머" }),
+    Object.freeze({ id: "software", code: "940926", base: 0.644, excess: 0.502, nameEn: "Software freelancer", nameKo: "소프트웨어프리랜서" }),
+    Object.freeze({ id: "writer", code: "940100", base: 0.587, excess: 0.422, nameEn: "Writer", nameKo: "작가" }),
+    Object.freeze({ id: "creator", code: "940306", base: 0.641, excess: 0.497, nameEn: "Media content creator", nameKo: "1인미디어콘텐츠창작자" }),
+    Object.freeze({ id: "consultant", code: "940600", base: 0.584, excess: 0.418, nameEn: "Advisor, coach or consultant", nameKo: "자문·감독·지도료·고문료" }),
+    Object.freeze({ id: "artist", code: "940200", base: 0.680, excess: 0.552, nameEn: "Painter & visual artist", nameKo: "화가 및 관련예술가" }),
+    Object.freeze({ id: "composer", code: "940301", base: 0.497, excess: 0.296, nameEn: "Composer", nameKo: "작곡가" }),
+    Object.freeze({ id: "custom", code: "", base: null, excess: null, nameEn: "Custom rate", nameKo: "직접 입력" })
+  ])
+});
+
+/* ==========================================================================
+   Small numeric helpers
+   ========================================================================== */
+function toFinite(value, fallback) {
+  const fb = fallback === undefined ? 0 : fallback;
+  if (value === null || value === undefined || value === "") return fb;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fb;
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function roundTo(value, digits) {
+  const d = digits === undefined ? 0 : digits;
+  const f = Math.pow(10, d);
+  return Math.round(toFinite(value) * f) / f;
+}
+
+function trimZero(text) {
+  return String(text).replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+}
+
+/* ==========================================================================
+   Formatting helpers (shared by the UI and the verifier)
+   ========================================================================== */
+const MONEY_LOCALES = Object.freeze({
+  en: { locale: "en-US", symbol: "$" },
+  ko: { locale: "ko-KR", symbol: "₩" }
+});
+
+const _numberFormatCache = {};
+function numberFormat(locale) {
+  if (!_numberFormatCache[locale]) {
+    try {
+      _numberFormatCache[locale] = new Intl.NumberFormat(locale);
+    } catch (err) {
+      _numberFormatCache[locale] = {
+        format: function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      };
+    }
+  }
+  return _numberFormatCache[locale];
+}
+
+function moneyMeta(lang) {
+  return MONEY_LOCALES[lang] || MONEY_LOCALES.en;
+}
+
+function formatNumber(value, lang) {
+  const meta = moneyMeta(lang);
+  const n = Math.round(toFinite(value, 0));
+  const sign = n < 0 ? "-" : "";
+  return sign + numberFormat(meta.locale).format(Math.abs(n));
+}
+
+function formatMoney(value, lang) {
+  const meta = moneyMeta(lang);
+  const n = Math.round(toFinite(value, 0));
+  const sign = n < 0 ? "-" : "";
+  return sign + meta.symbol + numberFormat(meta.locale).format(Math.abs(n));
+}
+
+function formatMoneySigned(value, lang) {
+  const n = Math.round(toFinite(value, 0));
+  if (n > 0) return "+" + formatMoney(n, lang);
+  return formatMoney(n, lang);
+}
+
+/** Hourly rate: $41.94 in EN (cents), ₩13,110 in KO (whole won). */
+function formatHourly(value, lang) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return "—";
+  const n = Number(value);
+  const meta = moneyMeta(lang);
+  const sign = n < 0 ? "-" : "";
+  const abs = Math.abs(n);
+  if (lang === "ko") {
+    return sign + meta.symbol + numberFormat("ko-KR").format(Math.round(abs));
+  }
+  const rounded = Math.round(abs * 100) / 100;
+  return sign + meta.symbol + numberFormat("en-US").format(Math.floor(rounded)) + "." + String(Math.round((rounded - Math.floor(rounded)) * 100)).padStart(2, "0");
+}
+
+/** Compact amounts for axes: $120k / $1.2M / ₩6,000만 / ₩1.2억 */
+function formatMoneyCompact(value, lang) {
+  const meta = moneyMeta(lang);
+  const n = Math.round(toFinite(value, 0));
+  const sign = n < 0 ? "-" : "";
+  const a = Math.abs(n);
+  if (lang === "ko") {
+    if (a >= 100000000) return sign + meta.symbol + trimZero((a / 100000000).toFixed(1)) + "억";
+    if (a >= 1000000) return sign + meta.symbol + numberFormat("ko-KR").format(Math.round(a / 10000)) + "만";
+    if (a >= 10000) return sign + meta.symbol + trimZero((a / 10000).toFixed(1)) + "만";
+    return sign + meta.symbol + numberFormat("ko-KR").format(a);
+  }
+  if (a >= 1000000000) return sign + meta.symbol + trimZero((a / 1000000000).toFixed(1)) + "B";
+  if (a >= 1000000) return sign + meta.symbol + trimZero((a / 1000000).toFixed(1)) + "M";
+  if (a >= 1000) return sign + meta.symbol + trimZero((a / 1000).toFixed(1)) + "k";
+  return sign + meta.symbol + numberFormat("en-US").format(a);
+}
+
+function formatPct(value, digits) {
+  const d = digits === undefined ? 1 : digits;
+  return (Math.round(toFinite(value, 0) * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d) + "%";
+}
+
+/* ==========================================================================
+   Working-hours model
+   ========================================================================== */
+function normalizeHours(input) {
+  const raw = input || {};
+  const billablePerWeek = clamp(toFinite(raw.billableHoursPerWeek), 0, 80);
+  const adminPerWeek = clamp(toFinite(raw.adminHoursPerWeek), 0, 60);
+  const vacationWeeks = clamp(toFinite(raw.vacationWeeks), 0, 30);
+  const workingWeeks = Math.max(0, 52 - vacationWeeks);
+  const billableHours = billablePerWeek * workingWeeks;
+  const adminHours = adminPerWeek * workingWeeks;
+  const totalHours = billableHours + adminHours;
+  return { billablePerWeek, adminPerWeek, vacationWeeks, workingWeeks, billableHours, adminHours, totalHours };
+}
+
+/* ==========================================================================
+   US mode — self-employment tax + federal brackets + flat state estimate
+   ========================================================================== */
+function usFederalTax(taxableIncome, status) {
+  const rows = US.BRACKETS[status] || US.BRACKETS.single;
+  const income = Math.max(0, toFinite(taxableIncome));
+  let tax = 0;
+  let lower = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const upper = rows[i][0];
+    const rate = rows[i][1];
+    if (income > lower) tax += (Math.min(income, upper) - lower) * rate;
+    if (income <= upper) break;
+    lower = upper;
+  }
+  return tax;
+}
+
+function usMarginalRate(taxableIncome, status) {
+  const rows = US.BRACKETS[status] || US.BRACKETS.single;
+  const income = Math.max(0, toFinite(taxableIncome));
+  for (let i = 0; i < rows.length; i++) {
+    if (income <= rows[i][0]) return rows[i][1];
+  }
+  return rows[rows.length - 1][1];
+}
+
+function usSelfEmploymentTax(netProfit) {
+  const profit = Math.max(0, toFinite(netProfit));
+  const base = profit * US.SE_NET_FACTOR;
+  const socialSecurity = Math.min(base, US.SS_WAGE_BASE) * US.SS_RATE;
+  const medicare = base * US.MEDICARE_RATE;
+  return { base, socialSecurity, medicare, total: socialSecurity + medicare };
+}
+
+function calcEN(raw) {
+  const input = raw || {};
+  const gross = Math.max(0, toFinite(input.gross));
+  const expenses = Math.max(0, toFinite(input.expenses));
+  const filingStatus = (input.filingStatus === "mfj" || input.filingStatus === "hoh") ? input.filingStatus : "single";
+  const stateRatePct = clamp(toFinite(input.stateRatePct), 0, US.MAX_STATE_RATE);
+  const hours = normalizeHours(input);
+
+  const netProfit = Math.max(0, gross - expenses);
+  const se = usSelfEmploymentTax(netProfit);
+  const halfSeDeduction = se.total / 2;
+  const standardDeduction = US.STANDARD_DEDUCTION[filingStatus];
+  const taxableIncome = Math.max(0, netProfit - halfSeDeduction - standardDeduction);
+  const federalTax = usFederalTax(taxableIncome, filingStatus);
+  const stateTax = netProfit * stateRatePct / 100;
+  const totalTax = se.total + federalTax + stateTax;
+  const afterTaxNetProfit = Math.max(0, netProfit - totalTax);
+
+  const effectiveTaxRate = netProfit > 0 ? (totalTax / netProfit) * 100 : 0;
+  const effectiveTaxRateOnGross = gross > 0 ? (totalTax / gross) * 100 : 0;
+  const netMarginPct = gross > 0 ? (afterTaxNetProfit / gross) * 100 : 0;
+  const monthlyNetProfit = afterTaxNetProfit / 12;
+  const quarterlyReserve = totalTax / 4;
+
+  const quarterly = [1, 2, 3, 4].map(function (q) {
+    return {
+      quarter: q,
+      se: se.total / 4,
+      socialSecurity: se.socialSecurity / 4,
+      medicare: se.medicare / 4,
+      federal: federalTax / 4,
+      state: stateTax / 4,
+      total: totalTax / 4
+    };
+  });
+
+  return {
+    mode: "en",
+    gross, expenses, filingStatus, stateRatePct,
+    hours,
+    netProfit, isLoss: expenses > gross,
+    se, halfSeDeduction, standardDeduction, taxableIncome,
+    federalTax, stateTax, totalTax,
+    marginalRate: usMarginalRate(taxableIncome, filingStatus),
+    afterTaxNetProfit, monthlyNetProfit, netMarginPct,
+    effectiveTaxRate, effectiveTaxRateOnGross,
+    quarterlyReserve, quarterly,
+    trueHourlyRate: hours.totalHours > 0 ? afterTaxNetProfit / hours.totalHours : null,
+    billableHourlyRate: hours.billableHours > 0 ? gross / hours.billableHours : null,
+    revenuePerHourWorked: hours.totalHours > 0 ? gross / hours.totalHours : null,
+    withheld: 0, settlement: 0, additionalDue: 0, refund: 0
+  };
+}
+
+/* ==========================================================================
+   Korea mode — 3.3% withholding + comprehensive income tax estimate
+   ========================================================================== */
+function getIndustry(id) {
+  for (let i = 0; i < KR.INDUSTRIES.length; i++) {
+    if (KR.INDUSTRIES[i].id === id) return KR.INDUSTRIES[i];
+  }
+  return KR.INDUSTRIES[0];
+}
+
+function krIncomeTax(taxBase) {
+  const base = Math.max(0, toFinite(taxBase));
+  if (base <= 0) return 0;
+  for (let i = 0; i < KR.BRACKETS.length; i++) {
+    const b = KR.BRACKETS[i];
+    if (base <= b.upTo) return Math.max(0, base * b.rate - b.deduction);
+  }
+  const last = KR.BRACKETS[KR.BRACKETS.length - 1];
+  return Math.max(0, base * last.rate - last.deduction);
+}
+
+function krMarginalRate(taxBase) {
+  const base = Math.max(0, toFinite(taxBase));
+  for (let i = 0; i < KR.BRACKETS.length; i++) {
+    if (base <= KR.BRACKETS[i].upTo) return KR.BRACKETS[i].rate;
+  }
+  return KR.BRACKETS[KR.BRACKETS.length - 1].rate;
+}
+
+/** 인적용역 단순경비율: first 40,000,000 at base rate, excess at excess rate. */
+function krSimpleExpense(gross, baseRate, excessRate) {
+  const g = Math.max(0, toFinite(gross));
+  const base = clamp(toFinite(baseRate), 0, 1);
+  const excess = clamp(toFinite(excessRate), 0, 1);
+  const first = Math.min(g, KR.SIMPLE_THRESHOLD) * base;
+  const over = Math.max(0, g - KR.SIMPLE_THRESHOLD) * excess;
+  return first + over;
+}
+
+function calcKO(raw) {
+  const input = raw || {};
+  const gross = Math.max(0, toFinite(input.gross));
+  const expenseMode = input.expenseMode === "actual" ? "actual" : "simple";
+  const industry = getIndustry(input.industry);
+  const hours = normalizeHours(input);
+
+  let baseRatePct = null;
+  let excessRatePct = null;
+  let expenses;
+  if (expenseMode === "actual") {
+    expenses = Math.max(0, toFinite(input.actualExpenses));
+  } else {
+    if (industry.id === "custom") {
+      baseRatePct = clamp(toFinite(input.customBaseRatePct), 0, 100);
+      excessRatePct = clamp(toFinite(input.customExcessRatePct), 0, 100);
+    } else {
+      baseRatePct = industry.base * 100;
+      excessRatePct = industry.excess * 100;
+    }
+    expenses = krSimpleExpense(gross, baseRatePct / 100, excessRatePct / 100);
+  }
+
+  const businessIncome = Math.max(0, gross - expenses);
+  const dependents = clamp(Math.round(toFinite(input.dependents, 1)), 1, KR.MAX_DEPENDENTS);
+  const basicDeduction = dependents * KR.BASIC_DEDUCTION_PER_PERSON;
+  const extraDeduction = Math.max(0, toFinite(input.extraDeduction));
+  const totalDeduction = basicDeduction + extraDeduction;
+  const taxBase = Math.max(0, businessIncome - totalDeduction);
+  const incomeTax = krIncomeTax(taxBase);
+  const localTax = incomeTax * KR.LOCAL_TAX_RATE;
+  const totalTax = incomeTax + localTax;
+
+  const withheld = gross * KR.WITHHOLDING_RATE;
+  const withheldIncomeTax = gross * KR.WITHHOLDING_INCOME_RATE;
+  const withheldLocalTax = gross * KR.WITHHOLDING_LOCAL_RATE;
+  const settlement = totalTax - withheld; // + additional payment due in May, − refund
+  const additionalDue = Math.max(0, settlement);
+  const refund = Math.max(0, -settlement);
+
+  const afterTaxNetProfit = Math.max(0, businessIncome - totalTax);
+  const monthlyNetProfit = afterTaxNetProfit / 12;
+  const effectiveTaxRate = businessIncome > 0 ? (totalTax / businessIncome) * 100 : 0;
+  const effectiveTaxRateOnGross = gross > 0 ? (totalTax / gross) * 100 : 0;
+  const netMarginPct = gross > 0 ? (afterTaxNetProfit / gross) * 100 : 0;
+  const quarterlyReserve = additionalDue / 4;
+  const monthlyReserve = additionalDue / 12;
+
+  const quarterly = [1, 2, 3, 4].map(function (q) {
+    return {
+      quarter: q,
+      withheld: withheld / 4,
+      reserve: additionalDue / 4,
+      total: withheld / 4 + additionalDue / 4
+    };
+  });
+
+  return {
+    mode: "ko",
+    gross, expenseMode,
+    industry: { id: industry.id, code: industry.code, base: industry.base, excess: industry.excess },
+    baseRatePct, excessRatePct, expenses,
+    businessIncome, isLoss: expenses > gross,
+    dependents, basicDeduction, extraDeduction, totalDeduction, taxBase,
+    incomeTax, localTax, totalTax,
+    marginalRate: krMarginalRate(taxBase),
+    withheld, withheldIncomeTax, withheldLocalTax,
+    settlement, additionalDue, refund,
+    afterTaxNetProfit, monthlyNetProfit, netMarginPct,
+    effectiveTaxRate, effectiveTaxRateOnGross,
+    quarterlyReserve, monthlyReserve, quarterly,
+    hours,
+    trueHourlyRate: hours.totalHours > 0 ? afterTaxNetProfit / hours.totalHours : null,
+    billableHourlyRate: hours.billableHours > 0 ? gross / hours.billableHours : null,
+    revenuePerHourWorked: hours.totalHours > 0 ? gross / hours.totalHours : null,
+    se: null, halfSeDeduction: 0, standardDeduction: 0, taxableIncome: taxBase,
+    federalTax: 0, stateTax: 0
+  };
+}
+
+function calculate(mode, input) {
+  return mode === "ko" ? calcKO(input) : calcEN(input);
+}
+
+/* ==========================================================================
+   Reverse calculator: target net income → required gross & hourly rate
+   ========================================================================== */
+function netAtGross(mode, input, gross) {
+  const res = calculate(mode, Object.assign({}, input || {}, { gross: gross }));
+  return res.afterTaxNetProfit;
+}
+
+function solveGrossForTarget(mode, input, targetNet) {
+  const target = Math.max(0, toFinite(targetNet));
+  if (target <= 0) return { gross: 0, achievable: true };
+  let lo = 0;
+  let hi = Math.max(target * 2, 1000);
+  let guard = 0;
+  while (netAtGross(mode, input, hi) < target && guard < 80) {
+    hi *= 2;
+    guard += 1;
+  }
+  if (netAtGross(mode, input, hi) < target) return { gross: null, achievable: false };
+  for (let i = 0; i < 120; i++) {
+    const mid = (lo + hi) / 2;
+    if (netAtGross(mode, input, mid) < target) lo = mid; else hi = mid;
+  }
+  return { gross: (lo + hi) / 2, achievable: true };
+}
+
+function calcTarget(mode, input) {
+  const raw = input || {};
+  const base = calculate(mode, raw);
+  const target = Math.max(0, toFinite(raw.targetNetIncome));
+  const hours = normalizeHours(raw);
+  const solved = solveGrossForTarget(mode, raw, target);
+  const requiredGross = solved.gross;
+  const requiredHourlyRate = (requiredGross !== null && hours.billableHours > 0) ? requiredGross / hours.billableHours : null;
+  let requiredResult = null;
+  if (requiredGross !== null) {
+    requiredResult = calculate(mode, Object.assign({}, raw, { gross: requiredGross }));
+  }
+  return {
+    target,
+    achievable: solved.achievable,
+    requiredGross,
+    requiredHourlyRate,
+    billableHours: hours.billableHours,
+    currentNet: base.afterTaxNetProfit,
+    currentGross: base.gross,
+    currentBillableHourlyRate: base.billableHourlyRate,
+    gap: target - base.afterTaxNetProfit,
+    grossGap: requiredGross !== null ? requiredGross - base.gross : null,
+    requiredTotalTax: requiredResult ? requiredResult.totalTax : null,
+    requiredEffectiveTaxRate: requiredResult ? requiredResult.effectiveTaxRate : null,
+    requiredNet: requiredResult ? requiredResult.afterTaxNetProfit : null
+  };
+}
+
+/* ==========================================================================
+   Rate-vs-hours sensitivity
+   ========================================================================== */
+function rateAtBillableHours(mode, input, billablePerWeek) {
+  const base = calculate(mode, input);
+  const hours = normalizeHours(input);
+  if (!(base.gross > 0) || !(hours.billableHours > 0) || !(hours.workingWeeks > 0)) return null;
+  const impliedRate = base.gross / hours.billableHours;
+  const b = Math.max(0, toFinite(billablePerWeek));
+  const grossAt = impliedRate * b * hours.workingWeeks;
+  const res = calculate(mode, Object.assign({}, input || {}, { gross: grossAt, billableHoursPerWeek: b }));
+  return {
+    billableHoursPerWeek: b,
+    gross: grossAt,
+    trueHourlyRate: res.trueHourlyRate,
+    afterTaxNetProfit: res.afterTaxNetProfit
+  };
+}
+
+function calcRateSensitivity(mode, input) {
+  const base = calculate(mode, input);
+  const hours = normalizeHours(input);
+  const currentHours = hours.billablePerWeek;
+  if (!(base.gross > 0) || !(hours.billableHours > 0) || !(hours.workingWeeks > 0)) {
+    return { impliedRate: 0, currentHours: currentHours, maxHours: 0, points: [], currentPoint: null };
+  }
+  const impliedRate = base.gross / hours.billableHours;
+  const maxHours = Math.max(45, Math.ceil((currentHours + 10) / 5) * 5);
+  const points = [];
+  for (let h = 5; h <= maxHours + 0.0001; h += 5) {
+    const point = rateAtBillableHours(mode, input, h);
+    if (point) points.push(point);
+  }
+  const currentPoint = rateAtBillableHours(mode, input, currentHours);
+  return { impliedRate, currentHours, maxHours, points, currentPoint };
+}
+
+/* ==========================================================================
+   Export
+   ========================================================================== */
+const FreelanceCalc = {
+  PRODUCT_LINKS: PRODUCT_LINKS,
+  US: US,
+  KR: KR,
+  industries: KR.INDUSTRIES,
+  toFinite, clamp, roundTo,
+  numberFormat, formatNumber, formatMoney, formatMoneySigned, formatHourly, formatMoneyCompact, formatPct,
+  normalizeHours,
+  usFederalTax, usMarginalRate, usSelfEmploymentTax,
+  krIncomeTax, krMarginalRate, krSimpleExpense, getIndustry,
+  calcEN, calcKO, calculate, netAtGross, solveGrossForTarget, calcTarget,
+  rateAtBillableHours, calcRateSensitivity
+};
+
+if (typeof globalThis !== "undefined") {
+  globalThis.FreelanceCalc = FreelanceCalc;
+  globalThis.PRODUCT_LINKS = PRODUCT_LINKS;
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = FreelanceCalc;
+}
+</script>
+<script id="app">
+(function () {
+  "use strict";
+
+  const C = window.FreelanceCalc;
+  const links = (typeof PRODUCT_LINKS !== "undefined")
+    ? PRODUCT_LINKS
+    : (window.PRODUCT_LINKS || { gumroad: "", ctee: "", cteeStore: "" });
+
+  const STORAGE_KEY = "freelancer_calc_2027_lang";
+  const MONEY_MAX = 999999999999;
+  const $ = function (id) { return document.getElementById(id); };
+
+  /* ======================================================================
+     Bilingual copy (EN default · KO toggle)
+     ====================================================================== */
+  const I18N = {
+    en: {
+      "meta.title": "2027 Freelancer Tax, Hourly Rate & Net Profit Calculator | Free Tool",
+      "meta.description": "See what your freelance hour really pays. Estimate US self-employment, federal and state tax or Korea's 3.3% withholding and May comprehensive income tax, your true effective hourly rate after admin hours and vacation, and the hourly rate you need to hit a target net income — free, no sign-up.",
+      "meta.ogTitle": "2027 Freelancer Tax, Hourly Rate & Net Profit Calculator",
+      "meta.ogDescription": "Turn gross revenue into a true after-tax hourly rate — and work backward from the net income you want. Free · No sign-up.",
+
+      "top.homeAria": "Freelance True Rate 2027 home",
+      "top.langAria": "Language",
+      "top.brand": "Freelance True Rate",
+      "top.pill": "Free · No sign-up",
+
+      "hero.eyebrow": "2027 Edition · Free Freelancer Tax, Rate & Profit Calculator",
+      "hero.titleA": "Know what your freelance hour",
+      "hero.titleB": "really pays",
+      "hero.titleC": "— after tax.",
+      "hero.lede": "Enter your revenue, expenses and the hours you actually work. See the tax you owe, what you truly keep per hour, and the rate you need to charge to hit the net income you want.",
+      "hero.point1": "Self-employment, federal & state tax estimate",
+      "hero.point2": "True hourly rate after admin hours & vacation",
+      "hero.point3": "Target net income → required hourly rate",
+      "hero.navAria": "Quick navigation",
+      "nav.calc": "Income & hours",
+      "nav.charts": "Charts & breakdown",
+      "nav.target": "Target rate",
+      "nav.method": "How it works",
+      "nav.cta": "2027 Hub",
+
+      "calc.eyebrow": "STEP 01 · Your income & hours",
+      "calc.title": "Enter your revenue, expenses and working hours",
+      "calc.sub": "Every field is editable and everything recalculates live in your browser. Switch between the US freelancer model and Korea's 3.3% withholding model with the EN / 한국어 toggle at the top.",
+      "calc.cardTitle": "Your year in numbers",
+      "calc.cardSub": "Edit any field — results, charts and the target rate update instantly.",
+      "calc.live": "Live",
+      "calc.blockIncome": "Income & expenses",
+      "calc.blockIncomeSub": "Annual figures, before tax.",
+      "calc.sampleBtn": "Reset to sample values",
+      "calc.hoursNote": "Working {weeks} weeks × ({billable}+{admin} h/wk) = <strong>{total} hours</strong> · {billableHours} billable · {adminHours} admin",
+      "calc.stdNote": "Standard deduction: <strong>{amount}</strong> — 2026 IRS tables (estimate for 2027).",
+
+      "field.gross.label": "Gross revenue (annual)",
+      "field.gross.hint": "Everything you invoice before expenses and tax.",
+      "field.expenses.label": "Business expenses (annual)",
+      "field.expenses.hint": "Software, hardware, contractors, home office, marketing — ordinary and necessary costs.",
+      "field.filing.label": "Filing status",
+      "field.state.label": "State income tax rate",
+      "field.state.hint": "Flat estimate applied to net profit. Use 0% for no-income-tax states or outside the US.",
+      "filing.single": "Single",
+      "filing.mfj": "Married filing jointly",
+      "filing.hoh": "Head of household",
+
+      "ko.expenseMode.label": "Expense calculation method",
+      "ko.expenseMode.simple": "Simple expense rate",
+      "ko.expenseMode.actual": "Actual expenses",
+      "ko.industry.label": "Industry (human services 940)",
+      "ko.industry.hint": "For human-services income the simple rate applies at the base rate up to 40M won of revenue and at the excess rate above it (NTS notice for tax year 2025).",
+      "ko.industry.custom": "Custom rate",
+      "ko.custom.base": "Base rate (up to 40M)",
+      "ko.custom.excess": "Excess rate (over 40M)",
+      "ko.actual.label": "Actual business expenses (annual)",
+      "ko.actual.hint": "Business costs you can document with invoices or receipts. Without bookkeeping, the simple rate may be better.",
+      "ko.dependents.label": "Dependents (including yourself)",
+      "ko.extraDeduction.label": "Extra income deduction (annual)",
+      "ko.dependents.unit": "ppl",
+      "ko.dependents.hint": "Basic deduction 1.5M won per person (including you). Extra deductions: your share of pension and health insurance, Yellow Umbrella fund, etc. Enter 0 if none.",
+      "ko.basisNote": "3.3% withholding (3% income tax + 0.3% local income tax) is calculated from gross revenue and credited as tax already paid.",
+      "ko.simpleNote": "Simple expense rate ({name}, code {code}): <strong>{expense}</strong> = {first} × {base}% + {over} × {excess}%",
+
+      "hours.title": "Working hours",
+      "hours.sub": "Used to turn your profit into a true hourly rate. Count the admin hours you don't bill, and the weeks you take off.",
+      "hours.billable": "Billable hours / week",
+      "hours.admin": "Admin hours / week",
+      "hours.vacation": "Weeks off / year",
+      "unit.hoursWeek": "h/wk",
+      "unit.weeks": "wks",
+      "unit.hoursShort": " h",
+      "unit.perHourShort": "/hr",
+
+      "results.cardTitle": "Your real numbers",
+      "results.cardSub": "Estimated from the figures on the left — updates as you type.",
+      "results.badge": "2027 estimate",
+      "results.hoursWarn": "Add billable or admin hours above to see an hourly rate.",
+      "kpi.rate.label": "True hourly rate",
+      "kpi.net.label": "Net profit (after tax)",
+      "kpi.tax.label": "Estimated tax (annual)",
+      "kpi.eff.label": "Effective tax rate",
+      "kpi.rate.sub": "You bill <strong>{billable}</strong>/hr — you keep <strong>{keepPct}</strong> after expenses &amp; taxes.",
+      "kpi.rate.noHours": "Add billable hours in Step 01 to see your billable rate.",
+      "kpi.net.sub": "{monthly} per month · {margin} of revenue",
+      "kpi.tax.subEn": "SE {se} · Federal {fed} · State {state}",
+      "kpi.tax.subKo": "3.3% withholding of {withheld} already taken separately",
+      "kpi.eff.sub": "of net profit · {gross} of gross revenue",
+      "rateline.billable": "Billable rate {value}",
+      "rateline.revenue": "Revenue per hour worked {value}",
+      "rateline.true": "True hourly rate {value}",
+
+      "settle.enKicker": "Set aside each quarter",
+      "settle.enSub": "Estimated tax <strong>{total}</strong> a year ÷ 4 = <strong>{reserve}</strong> per quarter (about {monthly} a month). Due Apr 15 · Jun 15 · Sep 15 · Jan 18, 2028.",
+      "settle.enZero": "No tax is due at these numbers, so nothing needs to be set aside.",
+      "settle.koDueKicker": "May comprehensive income tax · additional payment due",
+      "settle.koRefundKicker": "May comprehensive income tax · refund expected",
+      "settle.koEvenKicker": "May comprehensive income tax · nothing extra due",
+      "settle.koDueSub": "Estimated income tax <strong>{total}</strong> − 3.3% already withheld <strong>{withheld}</strong> = <strong>+{diff}</strong>. Put away <strong>{monthly}</strong> a month before May.",
+      "settle.koRefundSub": "Estimated income tax <strong>{total}</strong> − 3.3% already withheld <strong>{withheld}</strong> = <strong>{diff} refund</strong> expected when you file in May.",
+      "settle.koEvenSub": "Estimated income tax <strong>{total}</strong> − 3.3% already withheld <strong>{withheld}</strong> = 0. Nothing extra to pay in May.",
+      "settle.koZeroSub": "No gross revenue means no withholding and no comprehensive income tax to settle in May.",
+
+      "charts.eyebrow": "STEP 02 · Visualized",
+      "charts.title": "Where your revenue goes — and what to set aside",
+      "charts.sub": "Three views: how gross revenue splits between expenses, taxes and you; how much tax to reserve each quarter; and how your true hourly rate moves with billable hours.",
+      "donut.title": "Revenue breakdown",
+      "donut.sub": "Gross revenue split into business expenses, taxes and your after-tax profit.",
+      "donut.chip": "Annual",
+      "donut.aria": "Revenue breakdown donut chart",
+      "donut.center": "kept",
+      "donut.foot": "Share of gross revenue. Expenses are capped at gross revenue; taxes are the estimated annual tax from the step above.",
+      "donut.empty": "Enter gross revenue to see the breakdown.",
+      "legend.expenses": "Business expenses",
+      "legend.tax": "Estimated taxes",
+      "legend.net": "Net profit (after tax)",
+
+      "quarter.title": "Quarterly tax reserve",
+      "quarter.sub": "What each quarter's tax bill looks like — and what to put aside before it is due.",
+      "quarter.chip": "Per quarter",
+      "quarter.aria": "Quarterly tax reserve chart",
+      "quarter.foot": "US: four equal estimated-tax payments (IRS Form 1040-ES) covering self-employment, federal and state tax. Korea: the 3.3% already withheld each quarter plus 1/4 of the expected May balance.",
+      "quarter.se": "Self-employment tax",
+      "quarter.federal": "Federal income tax",
+      "quarter.state": "State income tax",
+      "quarter.withheld": "3.3% withheld",
+      "quarter.reserve": "May reserve",
+      "quarter.q1": "Q1",
+      "quarter.q2": "Q2",
+      "quarter.q3": "Q3",
+      "quarter.q4": "Q4",
+      "quarter.q1Due": "Apr 15",
+      "quarter.q2Due": "Jun 15",
+      "quarter.q3Due": "Sep 15",
+      "quarter.q4Due": "Jan 18, 2028",
+      "quarter.empty": "No tax to reserve at these numbers.",
+      "quarter.stat.quarterly": "Per quarter {value}",
+      "quarter.stat.monthly": "Per month {value}",
+      "quarter.stat.annual": "Annual tax {value}",
+      "quarter.stat.withheldQ": "Withheld per quarter {value}",
+      "quarter.stat.reserveQ": "Reserve per quarter {value}",
+      "quarter.stat.annualKo": "Annual tax incl. withholding {value}",
+
+      "hoursChart.title": "True hourly rate vs billable hours",
+      "hoursChart.sub": "If you keep your current billable rate and change how many hours a week you bill, this is what your hour really keeps.",
+      "hoursChart.chip": "Sensitivity",
+      "hoursChart.aria": "True hourly rate vs billable hours chart",
+      "hoursChart.legend": "True hourly rate (after tax)",
+      "hoursChart.marker": "You today",
+      "hoursChart.foot": "Holds your implied billable rate constant: more billable hours scale revenue and tax together, while non-billable admin hours grow with them.",
+      "hoursChart.empty": "Enter gross revenue, billable hours and admin hours above to see the curve.",
+      "hoursChart.xAxis": "Billable hours per week",
+      "hoursChart.statNow": "At {hours} h/wk → <strong>{rate}</strong> true rate",
+      "hoursChart.statPlus": "+5 h/wk → <strong>{rate}</strong> ({diff})",
+      "hoursChart.statMax": "At {hours} h/wk → <strong>{rate}</strong>",
+      "hoursChart.currentTag": "today",
+
+      "breakdown.title": "Line-by-line breakdown",
+      "breakdown.sub": "Every step from gross revenue to your after-tax profit and true hourly rate.",
+      "breakdown.chip": "Step by step",
+      "breakdown.aria": "Line-by-line breakdown",
+      "breakdown.hoursSection": "Hours & hourly rates",
+      "bd.gross": "Gross revenue",
+      "bd.expenses": "Business expenses",
+      "bd.netProfit": "Net profit (before tax)",
+      "bd.se": "Self-employment tax",
+      "bd.federal": "Federal income tax",
+      "bd.state": "State income tax",
+      "bd.totalTax": "Total estimated tax",
+      "bd.afterTax": "Net profit after tax",
+      "bd.monthlyNet": "Net profit per month",
+      "bd.basicDeduction": "Income deductions",
+      "bd.taxBase": "Taxable income",
+      "bd.krIncomeTax": "Comprehensive income tax",
+      "bd.krLocalTax": "Local income tax (10%)",
+      "bd.krWithheld": "3.3% withheld at source",
+      "bd.krSettleDue": "Extra tax due in May",
+      "bd.krSettleRefund": "Refund expected in May",
+      "bd.billableHours": "Billable hours per year",
+      "bd.adminHours": "Non-billable admin hours per year",
+      "bd.totalHours": "Total hours worked per year",
+      "bd.billableRate": "Billable hourly rate",
+      "bd.revenuePerHour": "Revenue per hour worked",
+      "bd.trueRate": "True hourly rate (after tax)",
+      "bd.note.grossEn": "Before expenses and tax",
+      "bd.note.grossKo": "Before 3.3% withholding",
+      "bd.note.expensesEn": "Deducted from gross revenue",
+      "bd.note.expensesKoSimple": "{name} simple rate: {base}% up to 40M, {excess}% on the excess",
+      "bd.note.expensesKoActual": "Actual documented expenses",
+      "bd.note.netProfitEn": "{margin} of gross revenue",
+      "bd.note.businessIncomeKo": "Gross revenue − expenses",
+      "bd.note.se": "Social Security {ss} + Medicare {medicare} (net profit × 92.35%)",
+      "bd.note.fed": "Taxable income {taxable} after half SE tax and standard deduction · {rate}% bracket",
+      "bd.note.state": "{rate}% of net profit",
+      "bd.note.totalTaxEn": "{rate}% of net profit",
+      "bd.note.totalTaxKo": "Income tax + local income tax",
+      "bd.note.afterTaxEn": "{margin} of gross revenue",
+      "bd.note.basicDeduction": "Basic deduction {basic} ({dependents} × 1.5M won) + extra {extra}",
+      "bd.note.taxBase": "Business income − deductions",
+      "bd.note.krIncomeTax": "{rate}% bracket · progressive 6%–45%",
+      "bd.note.krLocalTax": "10% of income tax",
+      "bd.note.krWithheld": "Income tax 3% {income} + local 0.3% {local}",
+      "bd.note.krSettleDue": "Estimated tax {total} − withheld {withheld}",
+      "bd.note.krSettleRefund": "Withheld {withheld} − estimated tax {total}",
+      "bd.note.afterTaxKo": "Business income − estimated tax",
+      "bd.note.monthlyNet": "After-tax profit ÷ 12",
+      "bd.note.billableHours": "{billable} h/wk × {weeks} wks",
+      "bd.note.adminHours": "{admin} h/wk × {weeks} wks",
+      "bd.note.totalHours": "({billable}+{admin}) h/wk × {weeks} wks",
+      "bd.note.billableRate": "Gross revenue ÷ billable hours",
+      "bd.note.revenuePerHour": "Gross revenue ÷ total hours",
+      "bd.note.trueRate": "After-tax profit ÷ total hours",
+
+      "target.eyebrow": "STEP 03 · Work backward from your goal",
+      "target.title": "Target net income → required hourly rate",
+      "target.sub": "Pick the after-tax profit you want to keep this year. The calculator solves for the gross revenue you need and turns it into the hourly rate to charge.",
+      "target.cardTitle": "Your target take-home",
+      "target.cardSub": "Annual profit after expenses and tax — what actually lands in your pocket.",
+      "target.label": "Target net income (annual, after tax)",
+      "target.presetsAria": "Target presets",
+      "target.resultKicker": "Required hourly rate",
+      "target.note": "Solved by recalculating your full tax stack at each revenue level until after-tax net profit reaches the target.",
+      "target.nowMore": "Current after-tax net profit is <strong>{current}</strong>. You need <strong>{diff}</strong> more after tax.",
+      "target.nowClear": "Current after-tax net profit is <strong>{current}</strong> — already <strong>{diff}</strong> above this target.",
+      "target.rateSub": "Bill <strong>{hours}</strong> billable hours a year at <strong>{rate}</strong> to keep <strong>{target}</strong> after tax.",
+      "target.rateSubGrossOnly": "You need <strong>{gross}</strong> in gross revenue to keep <strong>{target}</strong> after tax.",
+      "target.noBillable": "Add billable hours in Step 01 to turn the required revenue into an hourly rate.",
+      "target.noSolution": "Could not solve for this target — try a smaller amount.",
+      "target.zeroSub": "Enter a target above 0 to see the revenue and rate you need.",
+      "target.rowGross": "Required gross revenue",
+      "target.rowGrossNote": "Revenue before expenses and tax",
+      "target.rowChange": "Change vs current revenue",
+      "target.rowChangeNote": "Current: {current}",
+      "target.rowRate": "Required billable rate",
+      "target.rowRateNote": "Current billable rate: {current}",
+      "target.rowRateNoteNone": "No billable hours set yet",
+      "target.rowTax": "Total tax at that revenue",
+      "target.rowTaxNote": "Effective tax rate {rate}",
+      "target.rowHours": "Billable hours per year",
+      "target.rowHoursNote": "{billable} h/wk × {weeks} wks",
+      "target.stepsTitle": "How the target is solved",
+      "target.step1": "Start from the after-tax profit you want to keep this year.",
+      "target.step2": "Recalculate your full tax stack at each revenue level until after-tax profit matches the target.",
+      "target.step3": "Divide the required revenue by your annual billable hours to get the rate to charge.",
+
+      "method.eyebrow": "How it works",
+      "method.title": "Simple math, transparent assumptions",
+      "method.sub": "Here is exactly how each number is calculated, so you can judge how well it fits your situation.",
+      "method.card1Title": "Self-employment tax",
+      "method.card1Text": "Your net profit (revenue minus expenses) is multiplied by 92.35% to get the Social Security and Medicare base. Social Security is 12.4% up to the annual wage base and Medicare is 2.9% on all of it — 15.3% combined for most freelancers. Half of the self-employment tax is deductible.",
+      "method.card1Formula": "SE tax = net profit × 92.35% × (12.4% up to the wage base + 2.9% Medicare)",
+      "method.card2Title": "Federal & state income tax",
+      "method.card2Text": "Subtract the half self-employment tax deduction and your standard deduction from net profit to get taxable income. The 2026 federal brackets (10%–37%) are applied by bracket. State tax is a flat estimate on net profit at the rate you enter.",
+      "method.card2Formula": "Taxable income = net profit − half SE tax − standard deduction",
+      "method.card3Title": "True hourly rate & target rate",
+      "method.card3Text": "True hourly rate is your after-tax profit divided by every hour you work — billable plus admin hours, across the weeks you actually work. The target rate runs that calculation in reverse: it finds the gross revenue where after-tax profit equals your target, then divides by billable hours.",
+      "method.card3Formula": "True rate = after-tax profit ÷ ((billable + admin h/wk) × (52 − weeks off))",
+      "method.assumeTitle": "Transparent assumptions & limits",
+      "method.li1": "US mode uses 2026 federal tax brackets, standard deductions ($16,100 single / $32,200 married filing jointly / $24,150 head of household) and a $184,500 Social Security wage base, all published by the IRS and SSA for tax year 2026. 2027 tables are usually released in late 2026 — update the constants in the code when they are.",
+      "method.li2": "US mode assumes you are a sole proprietor with only this freelance income. It does not include the 20% qualified business income deduction, the 0.9% Additional Medicare Tax, self-employed health insurance, retirement contributions, itemized deductions, credits or other household income. State tax is a flat percentage of net profit, not a state's actual bracket system.",
+      "method.li3": "Quarterly due dates shown are April 15, June 15, September 15 and January 18, 2028 (the January 15, 2028 due date falls on a Saturday before the Martin Luther King Jr. Day holiday). The annual safe-harbor rules and prior-year withholding are not modeled.",
+      "method.li4": "Korea mode estimates business income (사업소득) only. Simple expense rates (단순경비율) for human-services income codes 940*** come from the NTS notice for tax year 2025 (국세청 고시 제2026-14호, March 30, 2026): the base rate applies up to 40 million won of revenue and the excess rate above it. The 2026 tax-year notice is expected in March 2027.",
+      "method.li5": "Korea mode applies the comprehensive income tax brackets (6%–45%) and 10% local income tax on income tax, the 1.5 million won basic deduction per person (including yourself) and any extra deduction you enter. Tax credits (standard credit, child, pension, medical), other income types, VAT, business registration status and amended prior-year data are not included.",
+      "method.li6": "3.3% withholding is calculated as 3.3% of gross revenue (3% income tax + 0.3% local income tax) and credited against the annual tax; the May settlement is the estimated annual tax minus the withholding. If your clients do not withhold (e.g. overseas clients), add that as extra deduction or treat the withholding figure as the amount you should still reserve.",
+      "method.li7": "The true hourly rate and target calculations assume that all hours and working weeks stay constant when revenue changes. The rate-vs-hours chart scales revenue at your current implied billable rate (gross revenue ÷ annual billable hours).",
+      "method.li8": "All inputs stay in this browser — nothing is sent anywhere. This is an educational estimation tool, not tax, legal or financial advice. Confirm with a qualified tax professional before acting.",
+      "method.disclaimerTitle": "Please note.",
+      "method.disclaimer": "This calculator is not tax, legal or financial advice. Brackets, rates, expense ratios and deductions depend on your situation, jurisdiction and changes in law; real results will differ. Tax rules change — check the IRS, your state, or the Korean National Tax Service (홈택스) / a qualified tax professional before filing or pricing decisions.",
+
+      "cta.kicker": "2027 Freelancer Business Hub · Next step",
+      "cta.title": "Turn this year's numbers into a hub you update every month",
+      "cta.badge": "2027 Edition",
+      "cta.li1": "7-tab Excel & Google Sheets hub: income log (200 rows), expense log, tax reserve, client CRM and SaaS subscriptions",
+      "cta.li2": "Tax reserve tracker with quarterly status and automatic top-up amounts",
+      "cta.li3": "8-page playbook: pricing formula, quarterly tax checklist, invoice & follow-up routine",
+      "cta.li4": "Excel 2016+ · Google Sheets · LibreOffice Calc — no macros, no subscription",
+      "cta.primaryBtnEn": "Get the 2027 Hub — $12 on Gumroad",
+      "cta.primaryBtnKo": "Buy the Korean edition on Ctee — 12,900 won",
+      "cta.secondaryBtnEn": "Korean edition on Ctee",
+      "cta.secondaryBtnKo": "English edition on Gumroad — $12",
+      "cta.storeLink": "See all products in the samsdata store",
+      "cta.footEn": "2027 Side-Hustle & Freelancer Business Hub · ZIP with Excel + Google Sheets workbook and an 8-page PDF playbook · Instant download · Built for US 1099 / Schedule C and Korean freelancers.",
+      "cta.footKo": "Korean edition: early-bird 12,900 won (regular 15,900 won) · 7-sheet Excel & Google Sheets hub + 8-page PDF playbook · Instant download.",
+      "cta.copyEn": "At these numbers you keep <strong>{net}</strong> after <strong>{tax}</strong> in tax — a true rate of <strong>{rate}</strong>. The 2027 Side-Hustle & Freelancer Business Hub keeps your income, expenses, tax reserve, clients and subscriptions in one auto-calculating workbook, so next year's version of this page is already filled in.",
+      "cta.copyKo": "You keep <strong>{net}</strong> after tax, with <strong>{withheld}</strong> already withheld at 3.3% and <strong>{settle}</strong> expected at the May settlement. The 2027 Freelancer Business Hub keeps income, expenses, tax reserve, clients and subscriptions in one auto-calculating workbook.",
+      "cta.settleDueWord": "additional due",
+      "cta.settleRefundWord": "refund",
+
+      "footer.brand": "Freelance True Rate 2027",
+      "footer.note": "Free · No sign-up · All calculations run in your browser and nothing you enter is sent anywhere. Not tax advice."
+    },
+
+    ko: {
+      "meta.title": "2027 프리랜서 세금·실질 시급·순수익 계산기 | 무료 계산 도구",
+      "meta.description": "프리랜서 시급, 세금 떼고 얼마 남을까요? 3.3% 원천징수와 5월 종합소득세 정산 추정, 비청구 시간과 휴무를 반영한 실질 시급, 목표 순수익을 위한 권장 시급까지 무료로 계산하세요.",
+      "meta.ogTitle": "2027 프리랜서 세금·실질 시급·순수익 계산기",
+      "meta.ogDescription": "총수입을 세후 실질 시급으로 바꾸고, 목표 순수익에서 권장 시급을 역산하세요. 무료 · 가입 없음.",
+
+      "top.homeAria": "프리랜서 실질 시급 2027 홈",
+      "top.langAria": "언어",
+      "top.brand": "프리랜서 실질 시급",
+      "top.pill": "무료 · 가입 없음",
+
+      "hero.eyebrow": "2027 Edition · 무료 프리랜서 세금·시급·순수익 계산기",
+      "hero.titleA": "내 프리랜서 시급,",
+      "hero.titleB": "세금 떼고 얼마",
+      "hero.titleC": "남을까?",
+      "hero.lede": "총수입·경비·실제로 일하는 시간만 넣어 보세요. 낼 세금, 시간당 진짜 남는 돈, 목표 순수익을 위해 받아야 할 시급까지 한 번에 보여 드립니다.",
+      "hero.point1": "3.3% 원천징수 · 종합소득세 5월 정산 추정",
+      "hero.point2": "비청구 시간·휴무 반영한 실질 시급",
+      "hero.point3": "목표 순수익 → 권장 시급 역산",
+      "hero.navAria": "빠른 이동",
+      "nav.calc": "수입·시간 입력",
+      "nav.charts": "차트·상세 내역",
+      "nav.target": "목표 시급",
+      "nav.method": "계산 방법",
+      "nav.cta": "2027 허브",
+
+      "calc.eyebrow": "STEP 01 · 수입과 시간 입력",
+      "calc.title": "총수입·경비·근무 시간을 입력하세요",
+      "calc.sub": "모든 칸은 직접 고칠 수 있고, 숫자를 바꾸면 결과·차트·권장 시급이 바로 다시 계산됩니다. 위의 EN / 한국어 버튼으로 미국 프리랜서 모델과 한국 3.3% 원천징수 모델을 오갈 수 있습니다.",
+      "calc.cardTitle": "올해 숫자 입력",
+      "calc.cardSub": "숫자를 바꾸면 결과·차트·권장 시급이 즉시 갱신됩니다.",
+      "calc.live": "실시간",
+      "calc.blockIncome": "수입과 경비",
+      "calc.blockIncomeSub": "연간 기준, 세전 금액입니다.",
+      "calc.sampleBtn": "샘플 값으로 되돌리기",
+      "calc.hoursNote": "연 {weeks}주 × (청구 {billable}시간 + 비청구 {admin}시간) = 총 <strong>{total}시간</strong> · 청구 {billableHours}시간 · 비청구 {adminHours}시간",
+      "calc.stdNote": "표준공제: <strong>{amount}</strong> — 2026년 IRS 표 기준(2027년 추정).",
+
+      "field.gross.label": "총수입 (연간, 원천징수 전)",
+      "field.gross.hint": "경비와 세금을 떼기 전, 고객에게 청구한 금액 전체.",
+      "field.expenses.label": "사업 경비 (연간)",
+      "field.expenses.hint": "소프트웨어·장비·외주비·홈오피스·마케팅 등 사업에 필요했던 비용.",
+      "field.filing.label": "신고 유형",
+      "field.state.label": "주 소득세율",
+      "field.state.hint": "순이익에 일괄 적용하는 추정치입니다. 소득세 없는 주나 미국 외 거주자는 0%로 두세요.",
+      "filing.single": "미혼 단독 (Single)",
+      "filing.mfj": "부부 공동 (MFJ)",
+      "filing.hoh": "세대주 (HOH)",
+
+      "ko.expenseMode.label": "필요경비 계산 방식",
+      "ko.expenseMode.simple": "단순경비율",
+      "ko.expenseMode.actual": "실제경비",
+      "ko.industry.label": "업종 (인적용역 940)",
+      "ko.industry.hint": "인적용역 단순경비율은 연 4,000만 원까지 기본율, 초과분은 초과율을 적용합니다. (2025년 귀속 국세청 고시 기준)",
+      "ko.industry.custom": "직접 입력",
+      "ko.custom.base": "기본율 (4,000만 원 이하)",
+      "ko.custom.excess": "초과율 (4,000만 원 초과분)",
+      "ko.actual.label": "실제 필요경비 (연간)",
+      "ko.actual.hint": "세금계산서·카드 영수증 등으로 증빙한 사업 경비. 장부를 쓰지 않으면 단순경비율이 유리할 수 있습니다.",
+      "ko.dependents.label": "부양가족 수 (본인 포함)",
+      "ko.extraDeduction.label": "추가 소득공제 (연)",
+      "ko.dependents.unit": "명",
+      "ko.dependents.hint": "기본공제 1인당 연 150만 원(본인 포함). 추가 소득공제에는 국민연금·건강보험료 본인 부담분, 노란우산공제 등을 적으세요. 없으면 0.",
+      "ko.basisNote": "3.3% 원천징수(소득세 3% + 지방소득세 0.3%)는 총수입에서 자동으로 계산해 이미 낸 세금으로 차감합니다.",
+      "ko.simpleNote": "단순경비율 ({name}, 업종코드 {code}): <strong>{expense}</strong> = {first} × {base}% + {over} × {excess}%",
+
+      "hours.title": "근무 시간",
+      "hours.sub": "순수익을 실질 시급으로 바꾸는 데 씁니다. 청구하지 않는 관리·행정 시간과 쉬는 주 수를 함께 넣으세요.",
+      "hours.billable": "주당 청구 시간",
+      "hours.admin": "주당 비청구 시간",
+      "hours.vacation": "연간 휴무 주 수",
+      "unit.hoursWeek": "시간/주",
+      "unit.weeks": "주",
+      "unit.hoursShort": "시간",
+      "unit.perHourShort": "/시간",
+
+      "results.cardTitle": "진짜 내 숫자",
+      "results.cardSub": "입력한 숫자로 추정한 결과입니다. 입력하는 즉시 바뀝니다.",
+      "results.badge": "2027년 추정",
+      "results.hoursWarn": "위의 청구·비청구 시간을 입력하면 시급이 계산됩니다.",
+      "kpi.rate.label": "실질 시급",
+      "kpi.net.label": "세후 순수익",
+      "kpi.tax.label": "예상 세금 (연간)",
+      "kpi.eff.label": "실효세율",
+      "kpi.rate.sub": "청구 시급 <strong>{billable}</strong>의 <strong>{keepPct}</strong>만 손에 남습니다.",
+      "kpi.rate.noHours": "STEP 01에서 청구 시간을 입력하면 청구 시급이 계산됩니다.",
+      "kpi.net.sub": "월 {monthly} · 매출의 {margin}",
+      "kpi.tax.subEn": "자영업세 {se} · 연방 {fed} · 주세 {state}",
+      "kpi.tax.subKo": "원천징수 3.3% {withheld}은 별도로 이미 뺐습니다",
+      "kpi.eff.sub": "사업소득 대비 · 총수입 대비 {gross}",
+      "rateline.billable": "청구 시급 {value}",
+      "rateline.revenue": "일한 시간당 매출 {value}",
+      "rateline.true": "실질 시급 {value}",
+
+      "settle.enKicker": "분기별 적립 권장액",
+      "settle.enSub": "연간 예상 세금 <strong>{total}</strong> ÷ 4 = 분기 <strong>{reserve}</strong> (월 {monthly}). 납부일 4/15 · 6/15 · 9/15 · 2028/1/18.",
+      "settle.enZero": "이 숫자에서는 낼 세금이 없어 적립할 금액도 없습니다.",
+      "settle.koDueKicker": "5월 종합소득세 정산 · 추가 납부",
+      "settle.koRefundKicker": "5월 종합소득세 정산 · 환급 예상",
+      "settle.koEvenKicker": "5월 종합소득세 정산 · 추가 납부 없음",
+      "settle.koDueSub": "예상 종합소득세 <strong>{total}</strong> − 이미 뺀 3.3% 원천징수 <strong>{withheld}</strong> = <strong>+{diff}</strong>. 5월 전까지 매달 <strong>{monthly}</strong>씩 적립하세요.",
+      "settle.koRefundSub": "예상 종합소득세 <strong>{total}</strong> − 이미 뺀 3.3% 원천징수 <strong>{withheld}</strong> = <strong>{diff} 환급</strong> 예상. 5월 신고 때 돌려받게 됩니다.",
+      "settle.koEvenSub": "예상 종합소득세 <strong>{total}</strong> − 이미 뺀 3.3% 원천징수 <strong>{withheld}</strong> = 0. 5월에 추가로 낼 세금이 없습니다.",
+      "settle.koZeroSub": "총수입이 없으면 원천징수도, 5월에 낼 종합소득세도 없습니다.",
+
+      "charts.eyebrow": "STEP 02 · 한눈에 보기",
+      "charts.title": "매출은 어디로 가고, 얼마를 떼어 둘까",
+      "charts.sub": "총수입이 경비·세금·내 몫으로 나뉘는 비율, 분기별로 적립할 세금, 청구 시간에 따라 실질 시급이 어떻게 움직이는지 보여 드립니다.",
+      "donut.title": "매출 구성",
+      "donut.sub": "총수입이 사업 경비, 세금, 세후 순수익으로 나뉘는 비율입니다.",
+      "donut.chip": "연간",
+      "donut.aria": "매출 구성 도넛 차트",
+      "donut.center": "내 몫",
+      "donut.foot": "총수입 대비 비중입니다. 경비는 총수입을 넘지 않게 표시하고, 세금은 위에서 추정한 연간 세금입니다.",
+      "donut.empty": "총수입을 입력하면 매출 구성이 표시됩니다.",
+      "legend.expenses": "사업 경비",
+      "legend.tax": "예상 세금",
+      "legend.net": "세후 순수익",
+
+      "quarter.title": "분기별 세금 적립",
+      "quarter.sub": "분기마다 세금 부담이 얼마인지, 마감 전에 얼마를 떼어 둬야 하는지 보여 줍니다.",
+      "quarter.chip": "분기별",
+      "quarter.aria": "분기별 세금 적립 차트",
+      "quarter.foot": "미국은 예상세 납부(Form 1040-ES) 4회를 자영업세·연방세·주세 합계의 1/4씩 동일하게 냅니다. 한국은 분기별 3.3% 원천징수 + 5월 추가 납부 예상액의 1/4을 적립하는 기준입니다.",
+      "quarter.se": "자영업세",
+      "quarter.federal": "연방소득세",
+      "quarter.state": "주소득세",
+      "quarter.withheld": "3.3% 원천징수",
+      "quarter.reserve": "5월 대비 적립",
+      "quarter.q1": "1분기",
+      "quarter.q2": "2분기",
+      "quarter.q3": "3분기",
+      "quarter.q4": "4분기",
+      "quarter.q1Due": "1~3월",
+      "quarter.q2Due": "4~6월",
+      "quarter.q3Due": "7~9월",
+      "quarter.q4Due": "10~12월",
+      "quarter.empty": "이 숫자에서는 적립할 세금이 없습니다.",
+      "quarter.stat.quarterly": "분기 {value}",
+      "quarter.stat.monthly": "월 {value}",
+      "quarter.stat.annual": "연간 세금 {value}",
+      "quarter.stat.withheldQ": "분기 원천징수 {value}",
+      "quarter.stat.reserveQ": "분기 추가 적립 {value}",
+      "quarter.stat.annualKo": "연간 세금(원천징수 포함) {value}",
+
+      "hoursChart.title": "청구 시간에 따른 실질 시급",
+      "hoursChart.sub": "지금의 청구 단가를 유지한 채 주당 청구 시간만 바꾸면 실질 시급이 어떻게 달라지는지 보여 줍니다.",
+      "hoursChart.chip": "민감도",
+      "hoursChart.aria": "청구 시간별 실질 시급 차트",
+      "hoursChart.legend": "실질 시급 (세후)",
+      "hoursChart.marker": "현재 나",
+      "hoursChart.foot": "현재 청구 단가(총수입 ÷ 연간 청구 시간)를 고정한 모델입니다. 청구 시간이 늘면 매출과 세금이 함께 늘고, 비청구 시간도 같은 주 수만큼 함께 늘어납니다.",
+      "hoursChart.empty": "위에 총수입·청구 시간·비청구 시간을 입력하면 곡선이 표시됩니다.",
+      "hoursChart.xAxis": "주당 청구 시간",
+      "hoursChart.statNow": "주 {hours}시간 → 실질 시급 <strong>{rate}</strong>",
+      "hoursChart.statPlus": "+5시간 → <strong>{rate}</strong> ({diff})",
+      "hoursChart.statMax": "주 {hours}시간 → <strong>{rate}</strong>",
+      "hoursChart.currentTag": "현재",
+
+      "breakdown.title": "항목별 상세 계산",
+      "breakdown.sub": "총수입에서 세후 순수익, 실질 시급까지 계산 과정을 그대로 보여 드립니다.",
+      "breakdown.chip": "계산 과정",
+      "breakdown.aria": "항목별 상세 계산",
+      "breakdown.hoursSection": "시간과 시급",
+      "bd.gross": "총수입",
+      "bd.expenses": "필요경비",
+      "bd.netProfit": "사업소득금액 (세전)",
+      "bd.se": "자영업세",
+      "bd.federal": "연방소득세",
+      "bd.state": "주소득세",
+      "bd.totalTax": "예상 세금 합계",
+      "bd.afterTax": "세후 순수익",
+      "bd.monthlyNet": "월 실수령 순수익",
+      "bd.basicDeduction": "소득공제",
+      "bd.taxBase": "과세표준",
+      "bd.krIncomeTax": "종합소득세 (산출세액)",
+      "bd.krLocalTax": "지방소득세 (10%)",
+      "bd.krWithheld": "이미 뺀 3.3% 원천징수",
+      "bd.krSettleDue": "5월 추가 납부액",
+      "bd.krSettleRefund": "5월 환급 예상액",
+      "bd.billableHours": "연간 청구 시간",
+      "bd.adminHours": "연간 비청구 시간",
+      "bd.totalHours": "연간 총 근무 시간",
+      "bd.billableRate": "청구 시급",
+      "bd.revenuePerHour": "일한 시간당 매출",
+      "bd.trueRate": "실질 시급 (세후)",
+      "bd.note.grossEn": "경비·세금 차감 전",
+      "bd.note.grossKo": "3.3% 원천징수 전",
+      "bd.note.expensesEn": "총수입에서 차감",
+      "bd.note.expensesKoSimple": "{name} 단순경비율: 4,000만 원까지 {base}%, 초과분 {excess}%",
+      "bd.note.expensesKoActual": "실제경비 (증빙 기준)",
+      "bd.note.netProfitEn": "총수입의 {margin}",
+      "bd.note.businessIncomeKo": "총수입 − 필요경비",
+      "bd.note.se": "사회보장세 {ss} + 메디케어 {medicare} (순이익 × 92.35%)",
+      "bd.note.fed": "과세표준 {taxable} (자영업세 1/2·표준공제 차감 후) · {rate}% 구간",
+      "bd.note.state": "순이익의 {rate}%",
+      "bd.note.totalTaxEn": "순이익의 {rate}%",
+      "bd.note.totalTaxKo": "소득세 + 지방소득세",
+      "bd.note.afterTaxEn": "총수입의 {margin}",
+      "bd.note.basicDeduction": "기본공제 {basic} ({dependents}명 × 150만 원) + 추가 {extra}",
+      "bd.note.taxBase": "사업소득금액 − 소득공제",
+      "bd.note.krIncomeTax": "{rate}% 구간 · 6~45% 누진세율",
+      "bd.note.krLocalTax": "산출세액의 10%",
+      "bd.note.krWithheld": "소득세 3% {income} + 지방세 0.3% {local}",
+      "bd.note.krSettleDue": "예상 세금 {total} − 원천징수 {withheld}",
+      "bd.note.krSettleRefund": "원천징수 {withheld} − 예상 세금 {total}",
+      "bd.note.afterTaxKo": "사업소득금액 − 예상 세금",
+      "bd.note.monthlyNet": "세후 순수익 ÷ 12",
+      "bd.note.billableHours": "주 {billable}시간 × {weeks}주",
+      "bd.note.adminHours": "주 {admin}시간 × {weeks}주",
+      "bd.note.totalHours": "(청구 {billable} + 비청구 {admin}) × {weeks}주",
+      "bd.note.billableRate": "총수입 ÷ 청구 시간",
+      "bd.note.revenuePerHour": "총수입 ÷ 총 근무 시간",
+      "bd.note.trueRate": "세후 순수익 ÷ 총 근무 시간",
+
+      "target.eyebrow": "STEP 03 · 목표에서 거꾸로 계산",
+      "target.title": "목표 순수익 → 권장 시급",
+      "target.sub": "올해 손에 쥐고 싶은 세후 순수익을 정하면, 그만큼 남으려면 얼마를 벌어야 하는지와 시간당 얼마를 받아야 하는지 거꾸로 계산해 드립니다.",
+      "target.cardTitle": "목표 세후 순수익",
+      "target.cardSub": "경비와 세금을 빼고 1년 동안 실제로 남기고 싶은 금액입니다.",
+      "target.label": "목표 순수익 (연간, 세후)",
+      "target.presetsAria": "목표 금액 빠른 선택",
+      "target.resultKicker": "권장 시급",
+      "target.note": "총수입을 바꿔 가며 세금 전체를 다시 계산해, 세후 순수익이 목표에 닿는 지점을 이분법으로 찾습니다.",
+      "target.nowMore": "현재 세후 순수익은 <strong>{current}</strong>입니다. 목표까지 세후로 <strong>{diff}</strong> 더 필요합니다.",
+      "target.nowClear": "현재 세후 순수익은 <strong>{current}</strong>로, 이미 목표보다 <strong>{diff}</strong> 많습니다.",
+      "target.rateSub": "연 <strong>{hours}</strong>시간을 청구 시급 <strong>{rate}</strong>으로 일하면 세후 <strong>{target}</strong>이 남습니다.",
+      "target.rateSubGrossOnly": "세후 <strong>{target}</strong>을 남기려면 총수입 <strong>{gross}</strong>이 필요합니다.",
+      "target.noBillable": "STEP 01에서 청구 시간을 입력하면 필요한 매출을 시급으로 바꿔 드립니다.",
+      "target.noSolution": "이 목표 금액은 계산할 수 없습니다. 금액을 낮춰 보세요.",
+      "target.zeroSub": "0원보다 큰 목표 금액을 입력하면 필요한 매출과 시급이 계산됩니다.",
+      "target.rowGross": "필요한 총수입",
+      "target.rowGrossNote": "경비·세금 차감 전 매출",
+      "target.rowChange": "현재 총수입 대비 증감",
+      "target.rowChangeNote": "현재: {current}",
+      "target.rowRate": "필요한 청구 시급",
+      "target.rowRateNote": "현재 청구 시급: {current}",
+      "target.rowRateNoteNone": "청구 시간이 아직 0시간입니다",
+      "target.rowTax": "그 매출에서의 세금",
+      "target.rowTaxNote": "실효세율 {rate}",
+      "target.rowHours": "연간 청구 시간",
+      "target.rowHoursNote": "주 {billable}시간 × {weeks}주",
+      "target.stepsTitle": "목표 시급을 구하는 방법",
+      "target.step1": "올해 남기고 싶은 세후 순수익을 정합니다.",
+      "target.step2": "총수입을 바꿔 가며 세금 전체를 다시 계산해 세후 순수익이 목표에 닿는 지점을 찾습니다.",
+      "target.step3": "그 총수입을 연간 청구 시간으로 나누면 받아야 할 시급이 나옵니다.",
+
+      "method.eyebrow": "계산 방법",
+      "method.title": "단순한 공식, 투명한 가정",
+      "method.sub": "각 숫자가 어떻게 계산되는지 그대로 적었습니다. 내 상황에 얼마나 맞는지 판단해 보세요.",
+      "method.card1Title": "필요경비와 사업소득",
+      "method.card1Text": "단순경비율은 업종별 고시 경비율로 필요경비를 추정합니다. 인적용역(940***)은 연 수입 4,000만 원까지 기본율, 초과분은 초과율을 적용합니다(2025년 귀속 국세청 고시 제2026-14호, 2026. 3. 30.). 실제경비를 고르면 입력한 증빙 경비를 그대로 씁니다. 사업소득금액 = 총수입 − 필요경비.",
+      "method.card1Formula": "사업소득금액 = 총수입 − 필요경비 (단순경비율 또는 실제경비)",
+      "method.card2Title": "종합소득세·지방소득세",
+      "method.card2Text": "사업소득금액에서 기본공제(본인 포함 1인당 150만 원)와 추가 소득공제를 빼 과세표준을 구합니다. 과세표준에 6~45% 누진세율(2026년 귀속 동일)을 적용한 산출세액에 지방소득세 10%를 더합니다. 세액공제·감면과 다른 종류의 소득은 반영하지 않았습니다.",
+      "method.card2Formula": "과세표준 = 사업소득금액 − 기본공제 − 추가 소득공제 · 세금 = 산출세액 × 1.1",
+      "method.card3Title": "3.3% 원천징수 정산과 실질 시급",
+      "method.card3Text": "총수입의 3.3%(소득세 3% + 지방소득세 0.3%)를 이미 낸 세금으로 차감해 5월에 더 낼지 돌려받을지 계산합니다. 실질 시급은 세후 순수익을 청구 시간과 비청구 시간을 합친 총 근무 시간(연 52주 − 휴무 주)으로 나눈 값입니다. 목표 순수익을 정하면 그에 맞는 총수입을 역산해 연간 청구 시간으로 나눠 권장 시급을 구합니다.",
+      "method.card3Formula": "실질 시급 = 세후 순수익 ÷ ((청구 + 비청구 시간/주) × (52 − 휴무 주))",
+      "method.assumeTitle": "투명한 가정과 한계",
+      "method.li1": "한국 모드의 단순경비율은 2025년 귀속 경비율 고시(국세청 고시 제2026-14호, 2026. 3. 30.)의 인적용역(940***) 기본율·초과율입니다. 2026년 귀속 경비율은 2027년 3월 말께 고시될 예정이므로, 그때 수치를 바꿔 주세요.",
+      "method.li2": "종합소득세는 6~45% 누진세율과 지방소득세 10%를 적용하고, 기본공제 1인당 150만 원(본인 포함)과 입력한 추가 소득공제만 반영합니다. 표준세액공제 7만 원, 자녀·연금·의료비 세액공제, 감면, 다른 종류의 소득(근로·이자·배당 등), 부가가치세, 사업자등록 여부는 포함하지 않았습니다.",
+      "method.li3": "3.3% 원천징수는 총수입의 3.3%(소득세 3% + 지방소득세 0.3%)로 계산해 납부할 종합소득세에서 미리 낸 세금으로 차감합니다. 해외 고객처럼 원천징수되지 않은 수입이 있다면 실제보다 환급·추가납부가 달라질 수 있으니, 원천징수되지 않은 금액은 별도로 챙겨 두세요.",
+      "method.li4": "5월 종합소득세 신고는 2027년 5월 1일~31일(성실신고확인 대상자는 6월 30일)이 일반적입니다. 사업소득만 있는 경우를 가정했으며, 중간예납·기납부세액·수정신고 등은 반영하지 않았습니다.",
+      "method.li5": "실질 시급과 권장 시급은 매출이 변해도 총 근무 시간과 주 수가 그대로라고 가정합니다. 청구 시간 민감도 차트는 현재의 청구 단가(총수입 ÷ 연간 청구 시간)를 고정한 모델입니다.",
+      "method.li6": "미국 모드는 2026년 연방세율표·표준공제·사회보장세 상한을 쓰며, QBI 20% 공제·0.9% 추가 메디케어·은퇴계좌·항목공제·세액공제·다른 가계 소득은 제외합니다.",
+      "method.li7": "단순경비율 대상 여부(직전 연도 수입 기준 도매·소매 6천만 원, 제조·음식 3,600만 원, 서비스 2,400만 원 미만)와 기준경비율·복식부기의무 여부는 판단하지 않습니다. 장부를 쓴다면 실제경비 모드에 숫자를 넣으세요.",
+      "method.li8": "세율·공제·경비율은 소득 유형과 법령 개정에 따라 달라집니다. 신고 전 국세청 홈택스나 세무 전문가와 확인하세요.",
+      "method.disclaimerTitle": "꼭 확인하세요.",
+      "method.disclaimer": "이 계산기는 세무·법률·재무 자문이 아닙니다. 세율·경비율·공제는 개인의 상황과 거주지, 법령 개정에 따라 달라지며 실제 결과와 다를 수 있습니다. 신고·가격 결정 전에 국세청 홈택스 또는 세무 전문가와 확인하세요. 입력값은 브라우저 밖으로 나가지 않습니다.",
+
+      "cta.kicker": "2027 프리랜서 비즈니스 허브 · 다음 단계",
+      "cta.title": "올해 숫자를 매달 관리하는 2027 프리랜서 허브로",
+      "cta.badge": "2027 에디션",
+      "cta.li1": "7개 시트 엑셀·구글 시트 허브 — 매출 장부(200행)·경비 장부·세금 적립·고객 CRM·구독 관리",
+      "cta.li2": "분기별 세금 적립 현황과 추가 적립액 자동 계산",
+      "cta.li3": "8페이지 플레이북 — 가격 공식, 분기 세무 체크리스트, 인보이스·팔로업 루틴",
+      "cta.li4": "엑셀 2016 이상 · 구글 스프레드시트 · LibreOffice Calc — 매크로 없음, 구독 없음",
+      "cta.primaryBtnEn": "2027 허브 구매 — Gumroad $12",
+      "cta.primaryBtnKo": "크티에서 구매 — 얼리버드 12,900원",
+      "cta.secondaryBtnEn": "한국어판 크티에서 보기",
+      "cta.secondaryBtnKo": "영문판 Gumroad — $12",
+      "cta.storeLink": "샘즈데이터 스토어 전체 상품 보기",
+      "cta.footEn": "2027 사이드허슬·프리랜서 비즈니스 허브 · 엑셀·구글 시트 워크북 + 8페이지 PDF 플레이북 ZIP · 즉시 다운로드 · 미국 1099 / 한국 프리랜서 모두 사용 가능",
+      "cta.footKo": "얼리버드 12,900원 (정가 15,900원) · 7개 시트 엑셀·구글 시트 허브 + 8페이지 PDF 플레이북 · 구매 즉시 다운로드 · 디지털 상품은 다운로드 후 환불 불가",
+      "cta.copyEn": "이 숫자대로라면 세금 <strong>{tax}</strong>을 내고 <strong>{net}</strong>이 남습니다 — 실질 시급 <strong>{rate}</strong>. 2027 프리랜서·사이드허슬 비즈니스 허브는 매출·경비·세금 적립·고객 CRM·구독을 한 파일에서 자동으로 굴려 줍니다.",
+      "cta.copyKo": "세후 순수익 <strong>{net}</strong>, 이미 뺀 3.3% 원천징수 <strong>{withheld}</strong>, 5월 정산 예상 <strong>{settle}</strong>. 2027 프리랜서·사이드허슬 비즈니스 허브는 매출·경비·세금 적립·고객 CRM·구독을 한 파일에서 자동으로 굴려 줍니다.",
+      "cta.settleDueWord": "추가 납부",
+      "cta.settleRefundWord": "환급",
+
+      "footer.brand": "프리랜서 실질 시급 2027",
+      "footer.note": "무료 · 가입 없음 · 모든 계산은 브라우저 안에서 이뤄지며 입력값은 어디에도 전송되지 않습니다. 세무 자문이 아닙니다."
+    }
+  };
+
+  const SAMPLES = {
+    en: { filingStatus: "single", gross: 120000, expenses: 18000, stateRatePct: 5, billable: 25, admin: 10, vacation: 4, target: 75000 },
+    ko: { expenseMode: "simple", industry: "programmer", gross: 60000000, actualExpenses: 12000000, dependents: 1, extraDeduction: 0, customBasePct: 64.1, customExcessPct: 49.7, billable: 25, admin: 10, vacation: 4, target: 30000000 }
+  };
+
+  const TARGET_PRESETS = {
+    en: [50000, 75000, 100000, 150000],
+    ko: [20000000, 30000000, 50000000, 80000000]
+  };
+
+  const state = {
+    lang: "en",
+    isSample: true,
+    filingStatus: "single",
+    expenseMode: "simple",
+    industry: "programmer",
+    gross: 120000,
+    expenses: 18000,
+    actualExpenses: 12000000,
+    stateRatePct: 5,
+    dependents: 1,
+    extraDeduction: 0,
+    customBasePct: 64.1,
+    customExcessPct: 49.7,
+    billable: 25,
+    admin: 10,
+    vacation: 4,
+    target: 75000
+  };
+
+  /* ======================================================================
+     Helpers
+     ====================================================================== */
+  function esc(value) {
+    return String(value === null || value === undefined ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function t(key, vars) {
+    const dict = I18N[state.lang] || I18N.en;
+    let text = Object.prototype.hasOwnProperty.call(dict, key)
+      ? dict[key]
+      : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+    if (vars) {
+      text = String(text).replace(/\{(\w+)\}/g, function (match, name) {
+        return vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : match;
+      });
+    }
+    return text;
+  }
+
+  function symbol() { return state.lang === "ko" ? "₩" : "$"; }
+  function money(v) { return C.formatMoney(v, state.lang); }
+  function moneySigned(v) { return C.formatMoneySigned(v, state.lang); }
+  function hourly(v) { return C.formatHourly(v, state.lang); }
+  function pct(v, d) { return C.formatPct(v, d === undefined ? 1 : d); }
+  function num(v) { return C.formatNumber(v, state.lang); }
+  function compact(v) { return C.formatMoneyCompact(v, state.lang); }
+
+  function hourlySigned(diff) {
+    if (!Number.isFinite(diff)) return "—";
+    const s = diff >= 0 ? "+" : "−";
+    return s + hourly(Math.abs(diff));
+  }
+
+  function trimRate(v) {
+    return String(Math.round((Number(v) || 0) * 100) / 100);
+  }
+
+  function parseDigits(text) {
+    const digits = String(text === null || text === undefined ? "" : text).replace(/[^\d]/g, "");
+    return digits ? Math.min(Number(digits), MONEY_MAX) : 0;
+  }
+
+  function parseDecimal(text) {
+    const cleaned = String(text === null || text === undefined ? "" : text).replace(/[^0-9.]/g, "");
+    if (!cleaned) return 0;
+    const firstDot = cleaned.indexOf(".");
+    const normalized = firstDot === -1
+      ? cleaned
+      : cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, "");
+    const n = Number(normalized);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function niceCeil(v) {
+    if (!(v > 0)) return 1;
+    const exp = Math.floor(Math.log10(v));
+    const base = Math.pow(10, exp);
+    const f = v / base;
+    let nf;
+    if (f <= 1) nf = 1;
+    else if (f <= 2) nf = 2;
+    else if (f <= 2.5) nf = 2.5;
+    else if (f <= 5) nf = 5;
+    else nf = 10;
+    return nf * base;
+  }
+
+  /* ======================================================================
+     State <-> inputs
+     ====================================================================== */
+  function applySample(lang) {
+    const s = SAMPLES[lang] || SAMPLES.en;
+    Object.keys(s).forEach(function (k) { state[k] = s[k]; });
+    state.isSample = true;
+  }
+
+  function currentInput() {
+    if (state.lang === "ko") {
+      return {
+        gross: state.gross,
+        expenseMode: state.expenseMode,
+        actualExpenses: state.actualExpenses,
+        industry: state.industry,
+        customBaseRatePct: state.customBasePct,
+        customExcessRatePct: state.customExcessPct,
+        dependents: state.dependents,
+        extraDeduction: state.extraDeduction,
+        billableHoursPerWeek: state.billable,
+        adminHoursPerWeek: state.admin,
+        vacationWeeks: state.vacation,
+        targetNetIncome: state.target
+      };
+    }
+    return {
+      gross: state.gross,
+      expenses: state.expenses,
+      filingStatus: state.filingStatus,
+      stateRatePct: state.stateRatePct,
+      billableHoursPerWeek: state.billable,
+      adminHoursPerWeek: state.admin,
+      vacationWeeks: state.vacation,
+      targetNetIncome: state.target
+    };
+  }
+
+  function setValue(id, value) {
+    const el = $(id);
+    if (el) el.value = value;
+  }
+
+  function updateSegments() {
+    document.querySelectorAll("#filing-status [data-status]").forEach(function (btn) {
+      const active = btn.getAttribute("data-status") === state.filingStatus;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("#expense-mode [data-mode]").forEach(function (btn) {
+      const active = btn.getAttribute("data-mode") === state.expenseMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("#target-presets [data-target]").forEach(function (btn) {
+      const active = Math.round(Number(btn.getAttribute("data-target"))) === Math.round(state.target);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function toggleFieldVisibility() {
+    const isKo = state.lang === "ko";
+    if ($("en-fields")) $("en-fields").hidden = isKo;
+    if ($("ko-fields")) $("ko-fields").hidden = !isKo;
+    const simple = state.expenseMode !== "actual";
+    if ($("simple-expense-fields")) $("simple-expense-fields").hidden = !simple;
+    if ($("actual-expense-fields")) $("actual-expense-fields").hidden = simple;
+    if ($("custom-rate-fields")) $("custom-rate-fields").hidden = !(simple && state.industry === "custom");
+  }
+
+  function syncInputsFromState() {
+    setValue("input-gross", num(state.gross));
+    setValue("input-expenses", num(state.expenses));
+    setValue("input-actual-expenses", num(state.actualExpenses));
+    setValue("input-state-rate", trimRate(state.stateRatePct));
+    setValue("input-dependents", String(state.dependents));
+    setValue("input-extra-deduction", num(state.extraDeduction));
+    setValue("input-custom-base", trimRate(state.customBasePct));
+    setValue("input-custom-excess", trimRate(state.customExcessPct));
+    setValue("input-billable", String(state.billable));
+    setValue("input-admin", String(state.admin));
+    setValue("input-vacation", String(state.vacation));
+    setValue("input-target", num(state.target));
+    const sel = $("input-industry");
+    if (sel) sel.value = state.industry;
+    updateSegments();
+    toggleFieldVisibility();
+    renderAll();
+  }
+
+  /* ======================================================================
+     Language
+     ====================================================================== */
+  function setMeta(attr, key, value) {
+    const el = document.querySelector('meta[' + attr + '="' + key + '"]');
+    if (el) el.setAttribute("content", value);
+  }
+
+  function updateLangButtons() {
+    document.querySelectorAll("#lang-switch [data-lang]").forEach(function (btn) {
+      const active = btn.getAttribute("data-lang") === state.lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function renderIndustryOptions() {
+    const sel = $("input-industry");
+    if (!sel) return;
+    sel.innerHTML = C.industries.map(function (ind) {
+      const name = state.lang === "ko" ? ind.nameKo : ind.nameEn;
+      const label = ind.id === "custom" ? t("ko.industry.custom") : (name + " (" + ind.code + ")");
+      return '<option value="' + esc(ind.id) + '">' + esc(label) + "</option>";
+    }).join("");
+    sel.value = state.industry;
+  }
+
+  function renderTargetPresets() {
+    const host = $("target-presets");
+    if (!host) return;
+    host.innerHTML = TARGET_PRESETS[state.lang].map(function (v) {
+      return '<button type="button" class="preset-btn" data-target="' + v + '" aria-pressed="false">' + esc(compact(v)) + "</button>";
+    }).join("");
+  }
+
+  function updateCtaLinks() {
+    const isKo = state.lang === "ko";
+    const primary = $("cta-primary");
+    const secondary = $("cta-secondary");
+    if (primary) primary.href = isKo ? links.ctee : links.gumroad;
+    if (secondary) secondary.href = isKo ? links.gumroad : links.ctee;
+    if ($("cta-primary-label")) $("cta-primary-label").textContent = isKo ? t("cta.primaryBtnKo") : t("cta.primaryBtnEn");
+    if ($("cta-secondary-label")) $("cta-secondary-label").textContent = isKo ? t("cta.secondaryBtnKo") : t("cta.secondaryBtnEn");
+    if ($("cta-foot")) $("cta-foot").textContent = isKo ? t("cta.footKo") : t("cta.footEn");
+    if ($("cta-store-link")) {
+      $("cta-store-link").href = links.cteeStore || links.ctee || "#";
+      $("cta-store-link").textContent = t("cta.storeLink");
+    }
+  }
+
+  function applyStaticLanguage() {
+    document.documentElement.lang = state.lang;
+    document.title = t("meta.title");
+    setMeta("name", "description", t("meta.description"));
+    setMeta("property", "og:title", t("meta.ogTitle"));
+    setMeta("property", "og:description", t("meta.ogDescription"));
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-money-affix]").forEach(function (el) {
+      if (el.closest && el.closest("#breakdown-body")) return;
+      el.textContent = symbol();
+    });
+    updateLangButtons();
+    renderIndustryOptions();
+    renderTargetPresets();
+    updateCtaLinks();
+  }
+
+  function setLanguage(lang) {
+    if (lang !== "en" && lang !== "ko") return;
+    if (lang === state.lang) return;
+    const keepSample = state.isSample;
+    state.lang = lang;
+    try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (err) { /* ignore */ }
+    if (keepSample) applySample(lang);
+    applyStaticLanguage();
+    syncInputsFromState();
+  }
+
+  /* ======================================================================
+     Render: results
+     ====================================================================== */
+  function renderSettleHero(res) {
+    const hero = $("settle-hero");
+    const kicker = $("settle-kicker");
+    const value = $("settle-value");
+    const sub = $("settle-sub");
+    if (!hero || !kicker || !value || !sub) return;
+    hero.classList.remove("is-refund", "is-zero");
+
+    if (res.mode === "en") {
+      kicker.textContent = t("settle.enKicker");
+      if (res.totalTax > 0) {
+        value.textContent = money(res.quarterlyReserve);
+        sub.innerHTML = t("settle.enSub", {
+          total: esc(money(res.totalTax)),
+          reserve: esc(money(res.quarterlyReserve)),
+          monthly: esc(money(res.totalTax / 12))
+        });
+      } else {
+        hero.classList.add("is-zero");
+        value.textContent = money(0);
+        sub.textContent = t("settle.enZero");
+      }
+      return;
+    }
+
+    if (res.gross <= 0) {
+      hero.classList.add("is-zero");
+      kicker.textContent = t("settle.koEvenKicker");
+      value.textContent = money(0);
+      sub.textContent = t("settle.koZeroSub");
+    } else if (res.settlement > 0.5) {
+      kicker.textContent = t("settle.koDueKicker");
+      value.textContent = money(res.additionalDue);
+      sub.innerHTML = t("settle.koDueSub", {
+        total: esc(money(res.totalTax)),
+        withheld: esc(money(res.withheld)),
+        diff: esc(money(res.additionalDue)),
+        monthly: esc(money(res.additionalDue / 12))
+      });
+    } else if (res.settlement < -0.5) {
+      hero.classList.add("is-refund");
+      kicker.textContent = t("settle.koRefundKicker");
+      value.textContent = money(res.refund);
+      sub.innerHTML = t("settle.koRefundSub", {
+        total: esc(money(res.totalTax)),
+        withheld: esc(money(res.withheld)),
+        diff: esc(money(res.refund))
+      });
+    } else {
+      hero.classList.add("is-zero");
+      kicker.textContent = t("settle.koEvenKicker");
+      value.textContent = money(0);
+      sub.innerHTML = t("settle.koEvenSub", {
+        total: esc(money(res.totalTax)),
+        withheld: esc(money(res.withheld))
+      });
+    }
+  }
+
+  function renderKpis(res) {
+    const rateEl = $("kpi-rate");
+    const rateSub = $("kpi-rate-sub");
+    if (rateEl) rateEl.textContent = res.trueHourlyRate === null ? "—" : hourly(res.trueHourlyRate) + t("unit.perHourShort");
+    if (rateSub) {
+      if (res.billableHourlyRate === null) {
+        rateSub.textContent = t("kpi.rate.noHours");
+      } else {
+        const keepPct = res.trueHourlyRate !== null && res.billableHourlyRate > 0 ? (res.trueHourlyRate / res.billableHourlyRate) * 100 : 0;
+        rateSub.innerHTML = t("kpi.rate.sub", { billable: esc(hourly(res.billableHourlyRate)), keepPct: esc(pct(keepPct, 0)) });
+      }
+    }
+    if ($("kpi-net")) $("kpi-net").textContent = money(res.afterTaxNetProfit);
+    if ($("kpi-net-sub")) $("kpi-net-sub").innerHTML = t("kpi.net.sub", { monthly: esc(money(res.monthlyNetProfit)), margin: esc(pct(res.netMarginPct, 1)) });
+
+    if ($("kpi-tax")) $("kpi-tax").textContent = money(res.totalTax);
+    if ($("kpi-tax-sub")) {
+      if (res.mode === "en") {
+        $("kpi-tax-sub").innerHTML = t("kpi.tax.subEn", { se: esc(money(res.se.total)), fed: esc(money(res.federalTax)), state: esc(money(res.stateTax)) });
+      } else {
+        $("kpi-tax-sub").innerHTML = t("kpi.tax.subKo", { withheld: esc(money(res.withheld)) });
+      }
+    }
+    if ($("kpi-eff")) $("kpi-eff").textContent = pct(res.effectiveTaxRate, 1);
+    if ($("kpi-eff-sub")) $("kpi-eff-sub").innerHTML = t("kpi.eff.sub", { gross: esc(pct(res.effectiveTaxRateOnGross, 1)) });
+  }
+
+  function renderRateLine(res) {
+    const host = $("rate-line");
+    if (!host) return;
+    function chip(color, text) {
+      return '<span class="stat-chip"><span class="stat-dot" style="background:' + color + '"></span>' + esc(text) + "</span>";
+    }
+    host.innerHTML = chip("#64748b", t("rateline.billable", { value: res.billableHourlyRate === null ? "—" : hourly(res.billableHourlyRate) }))
+      + chip("#0ea5e9", t("rateline.revenue", { value: res.revenuePerHourWorked === null ? "—" : hourly(res.revenuePerHourWorked) }))
+      + chip("#059669", t("rateline.true", { value: res.trueHourlyRate === null ? "—" : hourly(res.trueHourlyRate) }));
+    const warn = $("hours-warn");
+    if (warn) warn.hidden = res.hours.totalHours > 0;
+  }
+
+  function renderInputSummaries(res) {
+    const h = res.hours;
+    const hoursNote = $("hours-note");
+    if (hoursNote) {
+      hoursNote.innerHTML = t("calc.hoursNote", {
+        weeks: esc(num(h.workingWeeks)),
+        billable: esc(num(h.billablePerWeek)),
+        admin: esc(num(h.adminPerWeek)),
+        total: esc(num(h.totalHours)),
+        billableHours: esc(num(h.billableHours)),
+        adminHours: esc(num(h.adminHours))
+      });
+    }
+    if (state.lang === "en") {
+      const std = $("std-deduction-note");
+      if (std) std.innerHTML = t("calc.stdNote", { amount: esc(money(res.standardDeduction)) });
+      return;
+    }
+    if (state.expenseMode !== "actual") {
+      const note = $("simple-expense-note");
+      if (note) {
+        const ind = C.getIndustry(state.industry);
+        const name = state.industry === "custom" ? t("ko.industry.custom") : ind.nameKo;
+        const first = Math.min(res.gross, C.KR.SIMPLE_THRESHOLD);
+        const over = Math.max(0, res.gross - C.KR.SIMPLE_THRESHOLD);
+        note.innerHTML = t("ko.simpleNote", {
+          name: esc(name),
+          code: esc(ind.code || "—"),
+          expense: esc(money(res.expenses)),
+          first: esc(money(first)),
+          base: esc(trimRate(res.baseRatePct)),
+          over: esc(money(over)),
+          excess: esc(trimRate(res.excessRatePct))
+        });
+      }
+    }
+  }
+
+  /* ======================================================================
+     Render: charts
+     ====================================================================== */
+  function renderDonut(res) {
+    const svg = $("donut-chart");
+    const legend = $("donut-legend");
+    if (!svg || !legend) return;
+    const gross = res.gross;
+    if (!(gross > 0)) {
+      svg.innerHTML = '<circle cx="110" cy="110" r="74" fill="none" stroke="#e2e8f0" stroke-width="28"></circle>'
+        + '<text x="110" y="108" text-anchor="middle" class="donut-big">—</text>'
+        + '<text x="110" y="128" text-anchor="middle" class="donut-small">' + esc(t("donut.center")) + '</text>';
+      legend.innerHTML = '<div class="chart-empty" style="min-height:120px">' + esc(t("donut.empty")) + '</div>';
+      return;
+    }
+    const expenseShare = Math.min(res.expenses, gross);
+    const taxShare = Math.min(res.totalTax, Math.max(0, gross - expenseShare));
+    const netShare = Math.max(0, gross - expenseShare - taxShare);
+    const segs = [
+      { key: "net", label: t("legend.net"), value: netShare, color: "#10b981" },
+      { key: "tax", label: t("legend.tax"), value: taxShare, color: "#6366f1" },
+      { key: "exp", label: t("legend.expenses"), value: expenseShare, color: "#94a3b8" }
+    ];
+    const R = 74, CX = 110, CY = 110, SW = 28;
+    const CIRC = 2 * Math.PI * R;
+    let offset = 0;
+    let arcs = "";
+    segs.forEach(function (s) {
+      const frac = s.value / gross;
+      if (frac <= 0) return;
+      const gap = frac < 0.999 ? 2.6 : 0;
+      const len = Math.max(0, frac * CIRC - gap);
+      arcs += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="' + s.color + '" stroke-width="' + SW
+        + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (CIRC - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2)
+        + '" transform="rotate(-90 ' + CX + ' ' + CY + ')"></circle>';
+      offset += frac * CIRC;
+    });
+    const keptPct = Math.round((netShare / gross) * 100);
+    svg.innerHTML = '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="#f1f5f9" stroke-width="' + SW + '"></circle>'
+      + arcs
+      + '<text x="110" y="104" text-anchor="middle" class="donut-big">' + keptPct + '%</text>'
+      + '<text x="110" y="124" text-anchor="middle" class="donut-small">' + esc(t("donut.center")) + '</text>';
+    legend.innerHTML = segs.map(function (s) {
+      const p = gross > 0 ? (s.value / gross) * 100 : 0;
+      return '<div class="legend-row"><span class="legend-swatch" style="background:' + s.color + '"></span>'
+        + '<span class="legend-label">' + esc(s.label) + '</span>'
+        + '<strong class="legend-amt">' + esc(money(s.value)) + '</strong>'
+        + '<span class="legend-pct">' + pct(p, 1) + '</span></div>';
+    }).join("");
+  }
+
+  function renderQuarterChart(res) {
+    const svg = $("quarter-chart");
+    const legendEl = $("quarter-legend");
+    const statsEl = $("quarter-stats");
+    if (!svg || !legendEl || !statsEl) return;
+
+    let comps;
+    if (res.mode === "en") {
+      comps = [
+        { key: "se", label: t("quarter.se"), color: "#0ea5e9", get: function (q) { return q.se; } },
+        { key: "federal", label: t("quarter.federal"), color: "#6366f1", get: function (q) { return q.federal; } },
+        { key: "state", label: t("quarter.state"), color: "#f59e0b", get: function (q) { return q.state; } }
+      ];
+    } else {
+      comps = [
+        { key: "withheld", label: t("quarter.withheld"), color: "#0ea5e9", get: function (q) { return q.withheld; } },
+        { key: "reserve", label: t("quarter.reserve"), color: "#6366f1", get: function (q) { return q.reserve; } }
+      ];
+    }
+    legendEl.innerHTML = comps.map(function (c) {
+      return '<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:' + c.color + '"></span><span>' + esc(c.label) + '</span></span>';
+    }).join("");
+
+    const quarters = res.quarterly;
+    const totals = quarters.map(function (q) { return q.total; });
+    const maxTotal = Math.max.apply(null, totals);
+    const W = 460, H = 262, left = 54, right = 14, top = 34, bottom = 62;
+    const plotW = W - left - right;
+    const baseY = H - bottom;
+    const plotH = baseY - top;
+
+    if (!(maxTotal > 0)) {
+      svg.innerHTML = '<rect x="14" y="36" width="432" height="160" rx="14" fill="#fbfdfc" stroke="#cbd5e1" stroke-dasharray="5 4"></rect>'
+        + '<text x="230" y="122" text-anchor="middle" class="axis-label">' + esc(t("quarter.empty")) + '</text>';
+      if (res.mode === "en") {
+        statsEl.innerHTML = '<span class="stat-chip">' + esc(t("quarter.stat.annual", { value: money(res.totalTax) })) + '</span>';
+      } else {
+        statsEl.innerHTML = '<span class="stat-chip">' + esc(t("quarter.stat.withheldQ", { value: money(res.withheld / 4) })) + '</span>'
+          + '<span class="stat-chip">' + esc(t("quarter.stat.annualKo", { value: money(res.withheld) })) + '</span>';
+      }
+      return;
+    }
+
+    const yMax = niceCeil(maxTotal);
+    const yOf = function (v) { return baseY - (v / yMax) * plotH; };
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const gv = (yMax * i) / 4;
+      const gy = yOf(gv);
+      grid += '<line class="' + (i === 0 ? "baseline" : "grid-line") + '" x1="' + left + '" y1="' + gy.toFixed(1) + '" x2="' + (W - right) + '" y2="' + gy.toFixed(1) + '"></line>'
+        + '<text class="axis-label" x="' + (left - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + esc(compact(gv)) + '</text>';
+    }
+    const slot = plotW / 4;
+    const barW = Math.min(58, slot * 0.62);
+    let bars = "";
+    let labels = "";
+    const qLabelKeys = ["quarter.q1", "quarter.q2", "quarter.q3", "quarter.q4"];
+    const qDueKeys = ["quarter.q1Due", "quarter.q2Due", "quarter.q3Due", "quarter.q4Due"];
+    quarters.forEach(function (q, i) {
+      const bx = left + slot * i + (slot - barW) / 2;
+      const totalH = Math.max(0, (q.total / yMax) * plotH);
+      bars += '<rect x="' + bx.toFixed(1) + '" y="' + (baseY - totalH).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + totalH.toFixed(1) + '" rx="7" fill="#f1f5f9"></rect>';
+      let cum = 0;
+      comps.forEach(function (c, ci) {
+        const val = c.get(q);
+        if (!(val > 0)) return;
+        const h = (val / yMax) * plotH;
+        const yTop = baseY - cum - h;
+        const isTop = ci === comps.length - 1 || comps.slice(ci + 1).every(function (cc) { return !(cc.get(q) > 0); });
+        const gapH = h > 3 ? 1.2 : 0;
+        bars += '<rect x="' + bx.toFixed(1) + '" y="' + (yTop + gapH).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, h - gapH).toFixed(1) + '" rx="' + (isTop ? Math.min(5, barW / 2) : 0) + '" fill="' + c.color + '"></rect>';
+        cum += h;
+      });
+      const totalLabel = money(q.total);
+      bars += '<text class="bar-total" x="' + (bx + barW / 2).toFixed(1) + '" y="' + Math.max(21, baseY - totalH - 8).toFixed(1) + '" text-anchor="middle">' + esc(totalLabel) + '</text>';
+      labels += '<text class="axis-label-strong" x="' + (bx + barW / 2).toFixed(1) + '" y="' + (baseY + 19) + '" text-anchor="middle">' + esc(t(qLabelKeys[i])) + '</text>'
+        + '<text class="axis-label" x="' + (bx + barW / 2).toFixed(1) + '" y="' + (baseY + 35) + '" text-anchor="middle">' + esc(t(qDueKeys[i])) + '</text>';
+    });
+    svg.innerHTML = grid + bars + labels;
+
+    let chips = "";
+    if (res.mode === "en") {
+      chips = '<span class="stat-chip">' + esc(t("quarter.stat.quarterly", { value: money(res.quarterlyReserve) })) + '</span>'
+        + '<span class="stat-chip">' + esc(t("quarter.stat.monthly", { value: money(res.totalTax / 12) })) + '</span>'
+        + '<span class="stat-chip">' + esc(t("quarter.stat.annual", { value: money(res.totalTax) })) + '</span>';
+    } else {
+      chips = '<span class="stat-chip">' + esc(t("quarter.stat.withheldQ", { value: money(res.withheld / 4) })) + '</span>'
+        + '<span class="stat-chip">' + esc(t("quarter.stat.reserveQ", { value: money(res.additionalDue / 4) })) + '</span>'
+        + '<span class="stat-chip">' + esc(t("quarter.stat.annualKo", { value: money(res.withheld + res.additionalDue) })) + '</span>';
+    }
+    statsEl.innerHTML = chips;
+  }
+
+  function renderHoursChart(input, sens) {
+    const svg = $("hours-chart");
+    const stats = $("hours-stats");
+    if (!svg || !stats) return;
+    const pts = sens.points || [];
+    const cp = sens.currentPoint;
+    if (pts.length < 2 || !cp || cp.trueHourlyRate === null) {
+      svg.innerHTML = '<rect x="14" y="36" width="792" height="212" rx="14" fill="#fbfdfc" stroke="#cbd5e1" stroke-dasharray="5 4"></rect>'
+        + '<text x="410" y="148" text-anchor="middle" class="axis-label">' + esc(t("hoursChart.empty")) + '</text>';
+      stats.innerHTML = "";
+      return;
+    }
+    const W = 820, H = 300, left = 68, right = 24, top = 32, bottom = 54;
+    const plotW = W - left - right;
+    const plotH = H - top - bottom;
+    const baseY = H - bottom;
+    const maxH = sens.maxHours;
+    const rates = pts.map(function (p) { return p.trueHourlyRate; }).concat([cp.trueHourlyRate]).filter(function (v) { return v !== null; });
+    const maxRate = Math.max.apply(null, rates);
+    const yMax = niceCeil(maxRate * 1.12) || 1;
+    const xOf = function (h) { return left + (h / maxH) * plotW; };
+    const yOf = function (r) { return baseY - (r / yMax) * plotH; };
+
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const gv = (yMax * i) / 4;
+      const gy = yOf(gv);
+      grid += '<line class="' + (i === 0 ? "baseline" : "grid-line") + '" x1="' + left + '" y1="' + gy.toFixed(1) + '" x2="' + (W - right) + '" y2="' + gy.toFixed(1) + '"></line>'
+        + '<text class="axis-label" x="' + (left - 10) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + esc(compact(gv)) + '</text>';
+    }
+    let xLabels = "";
+    pts.forEach(function (p) {
+      xLabels += '<text class="axis-label" x="' + xOf(p.billableHoursPerWeek).toFixed(1) + '" y="' + (baseY + 18) + '" text-anchor="middle">' + p.billableHoursPerWeek + '</text>';
+    });
+    xLabels += '<text class="axis-label" x="' + (left + plotW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(t("hoursChart.xAxis")) + '</text>';
+
+    const lineD = pts.map(function (p, i) {
+      return (i === 0 ? "M" : "L") + xOf(p.billableHoursPerWeek).toFixed(1) + " " + yOf(p.trueHourlyRate).toFixed(1);
+    }).join(" ");
+    const areaD = lineD
+      + " L" + xOf(pts[pts.length - 1].billableHoursPerWeek).toFixed(1) + " " + baseY.toFixed(1)
+      + " L" + xOf(pts[0].billableHoursPerWeek).toFixed(1) + " " + baseY.toFixed(1) + " Z";
+    const dots = pts.map(function (p) {
+      return '<circle cx="' + xOf(p.billableHoursPerWeek).toFixed(1) + '" cy="' + yOf(p.trueHourlyRate).toFixed(1) + '" r="3.4" fill="#fff" stroke="#059669" stroke-width="2"><title>'
+        + esc(p.billableHoursPerWeek + " " + t("unit.hoursWeek") + " → " + hourly(p.trueHourlyRate)) + '</title></circle>';
+    }).join("");
+
+    const cx = xOf(cp.billableHoursPerWeek);
+    const cy = yOf(cp.trueHourlyRate);
+    const labelY = Math.max(top + 12, cy - 14);
+    let anchor = "middle";
+    if (cx > W - 140) anchor = "end";
+    else if (cx < left + 70) anchor = "start";
+    const curDot = '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6.5" fill="#059669" stroke="#fff" stroke-width="2.5"></circle>';
+    const curLabel = '<text class="point-label" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="' + anchor + '">'
+      + esc(hourly(cp.trueHourlyRate) + " · " + t("hoursChart.currentTag")) + '</text>';
+
+    svg.innerHTML = '<defs><linearGradient id="hours-area" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="#10b981" stop-opacity=".22"></stop><stop offset="1" stop-color="#10b981" stop-opacity="0"></stop></linearGradient></defs>'
+      + grid
+      + '<path d="' + areaD + '" fill="url(#hours-area)"></path>'
+      + '<path d="' + lineD + '" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>'
+      + dots + curDot + curLabel + xLabels;
+
+    const plus = C.rateAtBillableHours(state.lang, input, sens.currentHours + 5);
+    const last = pts[pts.length - 1];
+    let chips = '<span class="stat-chip">' + t("hoursChart.statNow", { hours: esc(num(cp.billableHoursPerWeek)), rate: esc(hourly(cp.trueHourlyRate)) }) + '</span>';
+    if (plus && plus.trueHourlyRate !== null) {
+      chips += '<span class="stat-chip">' + t("hoursChart.statPlus", { rate: esc(hourly(plus.trueHourlyRate)), diff: esc(hourlySigned(plus.trueHourlyRate - cp.trueHourlyRate)) }) + '</span>';
+    }
+    if (last && last.billableHoursPerWeek !== cp.billableHoursPerWeek) {
+      chips += '<span class="stat-chip">' + t("hoursChart.statMax", { hours: esc(num(last.billableHoursPerWeek)), rate: esc(hourly(last.trueHourlyRate)) }) + '</span>';
+    }
+    stats.innerHTML = chips;
+  }
+
+  /* ======================================================================
+     Render: breakdown table
+     ====================================================================== */
+  function renderBreakdown(res) {
+    const host = $("breakdown-body");
+    if (!host) return;
+    const rows = [];
+    function row(label, note, amount, cls) {
+      rows.push('<div class="bd-row' + (cls ? " " + cls : "") + '" role="row">'
+        + '<span class="bd-label" role="cell">' + esc(label)
+        + (note ? '<span class="bd-note">' + note + '</span>' : '') + '</span>'
+        + '<span class="bd-amt" role="cell">' + esc(amount) + '</span></div>');
+    }
+    function sectionRow(label) {
+      rows.push('<div class="bd-row is-section" role="row"><span class="bd-label" role="cell">' + esc(label) + '</span><span class="bd-amt" role="cell"></span></div>');
+    }
+    const h = res.hours;
+
+    if (res.mode === "en") {
+      row(t("bd.gross"), esc(t("bd.note.grossEn")), money(res.gross));
+      row(t("bd.expenses"), esc(t("bd.note.expensesEn")), "−" + money(res.expenses), "is-minus");
+      row(t("bd.netProfit"), esc(t("bd.note.netProfitEn", { margin: pct(res.netMarginPct, 1) })), money(res.netProfit), "is-total");
+      row(t("bd.se"), esc(t("bd.note.se", { ss: money(res.se.socialSecurity), medicare: money(res.se.medicare) })), "−" + money(res.se.total), "is-minus");
+      row(t("bd.federal"), esc(t("bd.note.fed", { taxable: money(res.taxableIncome), rate: Math.round(res.marginalRate * 100) })), "−" + money(res.federalTax), "is-minus");
+      row(t("bd.state"), esc(t("bd.note.state", { rate: trimRate(res.stateRatePct) })), "−" + money(res.stateTax), "is-minus");
+      row(t("bd.totalTax"), esc(t("bd.note.totalTaxEn", { rate: pct(res.effectiveTaxRate, 1) })), money(res.totalTax), "is-total");
+      row(t("bd.afterTax"), esc(t("bd.note.afterTaxEn", { margin: pct(res.netMarginPct, 1) })), money(res.afterTaxNetProfit), "is-net");
+      row(t("bd.monthlyNet"), esc(t("bd.note.monthlyNet")), money(res.monthlyNetProfit));
+    } else {
+      row(t("bd.gross"), esc(t("bd.note.grossKo")), money(res.gross));
+      const ind = C.getIndustry(res.industry.id);
+      let expNote;
+      if (res.expenseMode === "actual") {
+        expNote = t("bd.note.expensesKoActual");
+      } else {
+        const name = res.industry.id === "custom" ? t("ko.industry.custom") : ind.nameKo;
+        expNote = t("bd.note.expensesKoSimple", { name: name, base: trimRate(res.baseRatePct), excess: trimRate(res.excessRatePct) });
+      }
+      row(t("bd.expenses"), esc(expNote), "−" + money(res.expenses), "is-minus");
+      row(t("bd.netProfit"), esc(t("bd.note.businessIncomeKo")), money(res.businessIncome), "is-total");
+      row(t("bd.basicDeduction"), esc(t("bd.note.basicDeduction", { basic: money(res.basicDeduction), dependents: res.dependents, extra: money(res.extraDeduction) })), "−" + money(res.totalDeduction), "is-minus");
+      row(t("bd.taxBase"), esc(t("bd.note.taxBase")), money(res.taxBase), "is-total");
+      row(t("bd.krIncomeTax"), esc(t("bd.note.krIncomeTax", { rate: Math.round(res.marginalRate * 100) })), money(res.incomeTax));
+      row(t("bd.krLocalTax"), esc(t("bd.note.krLocalTax")), money(res.localTax));
+      row(t("bd.totalTax"), esc(t("bd.note.totalTaxKo")), money(res.totalTax), "is-total");
+      row(t("bd.krWithheld"), esc(t("bd.note.krWithheld", { income: money(res.withheldIncomeTax), local: money(res.withheldLocalTax) })), "−" + money(res.withheld), "is-minus");
+      if (res.settlement >= 0) {
+        row(t("bd.krSettleDue"), esc(t("bd.note.krSettleDue", { total: money(res.totalTax), withheld: money(res.withheld) })), moneySigned(res.settlement), "is-total");
+      } else {
+        row(t("bd.krSettleRefund"), esc(t("bd.note.krSettleRefund", { total: money(res.totalTax), withheld: money(res.withheld) })), moneySigned(res.refund), "is-net");
+      }
+      row(t("bd.afterTax"), esc(t("bd.note.afterTaxKo")), money(res.afterTaxNetProfit), "is-net");
+      row(t("bd.monthlyNet"), esc(t("bd.note.monthlyNet")), money(res.monthlyNetProfit));
+    }
+
+    sectionRow(t("breakdown.hoursSection"));
+    row(t("bd.billableHours"), esc(t("bd.note.billableHours", { billable: num(h.billablePerWeek), weeks: num(h.workingWeeks) })), num(h.billableHours) + t("unit.hoursShort"));
+    row(t("bd.adminHours"), esc(t("bd.note.adminHours", { admin: num(h.adminPerWeek), weeks: num(h.workingWeeks) })), num(h.adminHours) + t("unit.hoursShort"));
+    row(t("bd.totalHours"), esc(t("bd.note.totalHours", { billable: num(h.billablePerWeek), admin: num(h.adminPerWeek), weeks: num(h.workingWeeks) })), num(h.totalHours) + t("unit.hoursShort"), "is-total");
+    row(t("bd.billableRate"), esc(t("bd.note.billableRate")), res.billableHourlyRate === null ? "—" : hourly(res.billableHourlyRate));
+    row(t("bd.revenuePerHour"), esc(t("bd.note.revenuePerHour")), res.revenuePerHourWorked === null ? "—" : hourly(res.revenuePerHourWorked));
+    row(t("bd.trueRate"), esc(t("bd.note.trueRate")), res.trueHourlyRate === null ? "—" : hourly(res.trueHourlyRate), "is-net");
+
+    host.innerHTML = rows.join("");
+  }
+
+  /* ======================================================================
+     Render: target rate section
+     ====================================================================== */
+  function renderTargetSection(input, target) {
+    const nowEl = $("target-now");
+    const rateEl = $("target-rate");
+    const subEl = $("target-rate-sub");
+    const rowsEl = $("target-rows");
+    if (!nowEl || !rateEl || !subEl || !rowsEl) return;
+
+    if (target.gap > 0.5) {
+      nowEl.innerHTML = t("target.nowMore", { current: esc(money(target.currentNet)), diff: esc(money(target.gap)) });
+    } else {
+      nowEl.innerHTML = t("target.nowClear", { current: esc(money(target.currentNet)), diff: esc(money(Math.abs(target.gap))) });
+    }
+
+    rowsEl.innerHTML = "";
+    if (!(target.target > 0)) {
+      rateEl.textContent = "—";
+      subEl.textContent = t("target.zeroSub");
+      return;
+    }
+    if (!target.achievable || target.requiredGross === null) {
+      rateEl.textContent = "—";
+      subEl.textContent = t("target.noSolution");
+      return;
+    }
+
+    const h = C.normalizeHours(input);
+    const reqRate = target.requiredHourlyRate === null ? "—" : hourly(target.requiredHourlyRate) + t("unit.perHourShort");
+    rateEl.textContent = reqRate;
+    if (target.requiredHourlyRate === null) {
+      subEl.innerHTML = t("target.rateSubGrossOnly", { gross: esc(money(target.requiredGross)), target: esc(money(target.target)) }) + " " + esc(t("target.noBillable"));
+    } else {
+      subEl.innerHTML = t("target.rateSub", {
+        hours: esc(num(target.billableHours)),
+        rate: esc(reqRate),
+        target: esc(money(target.target))
+      });
+    }
+
+    function trow(label, note, value) {
+      return '<div class="trow"><span class="trow-label">' + esc(label) + (note ? '<em>' + esc(note) + '</em>' : '') + '</span><span class="trow-value">' + esc(value) + '</span></div>';
+    }
+
+    let changeText = moneySigned(target.grossGap);
+    if (target.currentGross > 0) {
+      const p = (target.grossGap / target.currentGross) * 100;
+      changeText += " (" + (p >= 0 ? "+" : "−") + pct(Math.abs(p), 1) + ")";
+    }
+    const curBillable = target.currentBillableHourlyRate === null
+      ? null
+      : hourly(target.currentBillableHourlyRate) + t("unit.perHourShort");
+
+    rowsEl.innerHTML = [
+      trow(t("target.rowGross"), t("target.rowGrossNote"), money(target.requiredGross)),
+      trow(t("target.rowChange"), t("target.rowChangeNote", { current: money(target.currentGross) }), changeText),
+      trow(t("target.rowRate"), target.currentBillableHourlyRate === null ? t("target.rowRateNoteNone") : t("target.rowRateNote", { current: curBillable }), reqRate),
+      trow(t("target.rowTax"), t("target.rowTaxNote", { rate: pct(target.requiredEffectiveTaxRate, 1) }), money(target.requiredTotalTax)),
+      trow(t("target.rowHours"), t("target.rowHoursNote", { billable: num(h.billablePerWeek), weeks: num(h.workingWeeks) }), num(target.billableHours) + t("unit.hoursShort"))
+    ].join("");
+  }
+
+  /* ======================================================================
+     Render: CTA copy
+     ====================================================================== */
+  function renderCtaCopy(res) {
+    const copy = $("cta-copy");
+    if (!copy) return;
+    if (res.mode === "en") {
+      copy.innerHTML = t("cta.copyEn", {
+        net: esc(money(res.afterTaxNetProfit)),
+        tax: esc(money(res.totalTax)),
+        rate: esc(res.trueHourlyRate === null ? "—" : hourly(res.trueHourlyRate) + t("unit.perHourShort"))
+      });
+      return;
+    }
+    let settleText;
+    if (res.settlement > 0.5) settleText = money(res.additionalDue) + " " + t("cta.settleDueWord");
+    else if (res.settlement < -0.5) settleText = money(res.refund) + " " + t("cta.settleRefundWord");
+    else settleText = money(0);
+    copy.innerHTML = t("cta.copyKo", {
+      net: esc(money(res.afterTaxNetProfit)),
+      withheld: esc(money(res.withheld)),
+      settle: esc(settleText)
+    });
+  }
+
+  function renderAll() {
+    const input = currentInput();
+    const res = C.calculate(state.lang, input);
+    const target = C.calcTarget(state.lang, input);
+    const sens = C.calcRateSensitivity(state.lang, input);
+
+    renderSettleHero(res);
+    renderKpis(res);
+    renderRateLine(res);
+    renderInputSummaries(res);
+    renderDonut(res);
+    renderQuarterChart(res);
+    renderHoursChart(input, sens);
+    renderBreakdown(res);
+    renderTargetSection(input, target);
+    renderCtaCopy(res);
+    updateSegments();
+  }
+
+  /* ======================================================================
+     Events
+     ====================================================================== */
+  function bindMoneyInput(id, key) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function () {
+      state[key] = parseDigits(el.value);
+      state.isSample = false;
+      renderAll();
+    });
+    el.addEventListener("blur", function () {
+      el.value = num(state[key]);
+    });
+  }
+
+  function bindCountInput(id, key, min, max) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function () {
+      state[key] = Math.min(max, parseDigits(el.value));
+      state.isSample = false;
+      renderAll();
+    });
+    el.addEventListener("blur", function () {
+      state[key] = C.clamp(state[key], min, max);
+      el.value = String(state[key]);
+      renderAll();
+    });
+  }
+
+  function bindRateInput(id, key, min, max) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function () {
+      state[key] = C.clamp(parseDecimal(el.value), min, max);
+      state.isSample = false;
+      renderAll();
+    });
+    el.addEventListener("blur", function () {
+      state[key] = C.clamp(state[key], min, max);
+      el.value = trimRate(state[key]);
+      renderAll();
+    });
+  }
+
+  function bindEvents() {
+    bindMoneyInput("input-gross", "gross");
+    bindMoneyInput("input-expenses", "expenses");
+    bindMoneyInput("input-actual-expenses", "actualExpenses");
+    bindMoneyInput("input-extra-deduction", "extraDeduction");
+    bindMoneyInput("input-target", "target");
+    bindCountInput("input-billable", "billable", 0, 80);
+    bindCountInput("input-admin", "admin", 0, 60);
+    bindCountInput("input-vacation", "vacation", 0, 30);
+    bindCountInput("input-dependents", "dependents", 1, C.KR.MAX_DEPENDENTS);
+    bindRateInput("input-state-rate", "stateRatePct", 0, C.US.MAX_STATE_RATE);
+    bindRateInput("input-custom-base", "customBasePct", 0, 100);
+    bindRateInput("input-custom-excess", "customExcessPct", 0, 100);
+
+    document.querySelectorAll("#filing-status [data-status]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.filingStatus = btn.getAttribute("data-status");
+        state.isSample = false;
+        updateSegments();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#expense-mode [data-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.expenseMode = btn.getAttribute("data-mode") === "actual" ? "actual" : "simple";
+        state.isSample = false;
+        updateSegments();
+        toggleFieldVisibility();
+        renderAll();
+      });
+    });
+
+    const industry = $("input-industry");
+    if (industry) {
+      industry.addEventListener("change", function () {
+        state.industry = industry.value;
+        state.isSample = false;
+        toggleFieldVisibility();
+        renderAll();
+      });
+    }
+
+    const presets = $("target-presets");
+    if (presets) {
+      presets.addEventListener("click", function (event) {
+        const btn = event.target && event.target.closest ? event.target.closest("[data-target]") : null;
+        if (!btn) return;
+        state.target = Math.max(0, Number(btn.getAttribute("data-target")) || 0);
+        state.isSample = false;
+        setValue("input-target", num(state.target));
+        renderAll();
+      });
+    }
+
+    const sampleBtn = $("sample-btn");
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", function () {
+        applySample(state.lang);
+        syncInputsFromState();
+      });
+    }
+
+    document.querySelectorAll("#lang-switch [data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+
+    const form = $("calc-form");
+    if (form) form.addEventListener("submit", function (event) { event.preventDefault(); });
+  }
+
+  /* ======================================================================
+     Init
+     ====================================================================== */
+  function init() {
+    let stored = null;
+    try { stored = window.localStorage.getItem(STORAGE_KEY); } catch (err) { stored = null; }
+    if (stored === "ko" || stored === "en") state.lang = stored;
+    applySample(state.lang);
+    applyStaticLanguage();
+    bindEvents();
+    syncInputsFromState();
+  }
+
+  if (typeof globalThis !== "undefined") {
+    globalThis.FreelanceCalcI18N = I18N;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
