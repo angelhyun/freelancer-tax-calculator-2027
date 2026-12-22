@@ -451,6 +451,77 @@ a { color: inherit; }
 }
 .disclaimer strong { color: var(--ink-2); }
 
+/* ---------- Result CTA (result-linked conversion) ---------- */
+.results-col { min-width: 0; }
+.result-cta {
+  position: relative; overflow: hidden; margin-top: 18px; padding: 22px 24px 20px;
+  border-radius: var(--radius-lg); border: 1px solid var(--emerald-line);
+  background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 58%, #f0fdfa 100%);
+  box-shadow: var(--shadow-md);
+}
+.result-cta::before {
+  content: ""; position: absolute; right: -70px; top: -90px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, .16) 0%, rgba(16, 185, 129, 0) 70%); pointer-events: none;
+}
+.result-cta > * { position: relative; }
+.result-cta-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--emerald-dark); }
+.result-cta-kicker::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--emerald-bright); }
+.result-cta-title { margin: 8px 0 0; font-size: clamp(18px, 2.3vw, 22px); line-height: 1.3; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.result-cta-copy { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.result-cta-copy strong { color: var(--ink-2); font-weight: 800; font-variant-numeric: tabular-nums; }
+.result-cta-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 16px; }
+.result-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 230px; min-height: 48px; padding: 12px 18px;
+  border-radius: 13px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none;
+  font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; text-align: center;
+  box-shadow: 0 12px 24px -14px rgba(5, 150, 105, .8); transition: transform .15s ease, filter .15s ease;
+}
+.result-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.result-cta-btn svg { flex: none; }
+.result-cta-btn:focus-visible, .result-cta-share:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 2px; }
+.result-cta-share {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 1 auto; min-height: 48px; padding: 12px 16px;
+  border-radius: 13px; background: #fff; border: 1px solid var(--line-strong); color: var(--ink-2);
+  font-size: 13.5px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+}
+.result-cta-share:hover { border-color: var(--emerald-bright); background: var(--emerald-soft); }
+.result-cta-foot { margin: 11px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted-2); }
+.result-cta-alt { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 6px; margin: -4px -6px; color: var(--emerald-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.result-cta-alt:hover { color: var(--emerald); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 90; max-width: calc(100vw - 32px);
+  transform: translate(-50%, 14px); padding: 11px 16px; border-radius: 999px;
+  background: #0f172a; color: #fff; font-size: 13px; font-weight: 700; text-align: center;
+  box-shadow: 0 14px 34px -12px rgba(15, 23, 42, .55); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Related blog cards ---------- */
+.related-section { padding-top: 8px; padding-bottom: 46px; }
+.related-head { max-width: 700px; margin: 0 auto 16px; text-align: center; }
+.related-title { margin: 8px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+.related-sub { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+.related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.related-card {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px; text-decoration: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.related-card:hover { border-color: var(--emerald-bright); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.related-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--emerald-soft); border: 1px solid var(--emerald-line); color: var(--emerald-dark); font-weight: 800; font-size: 15px; }
+.related-card-name { display: block; font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.related-card-desc { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.related-card-arrow { margin-left: auto; flex: none; color: var(--emerald-dark); }
+@media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .result-cta { padding: 20px 18px 18px; }
+  .result-cta-actions { flex-direction: column; }
+  .result-cta-btn, .result-cta-share { width: 100%; flex: 1 1 auto; }
+}
+
 /* ---------- CTA ---------- */
 .cta-section { padding-top: 18px; padding-bottom: 54px; }
 .cta-card {
@@ -752,6 +823,7 @@ a { color: inherit; }
           </div>
         </form>
 
+        <div class="results-col">
         <aside class="card results-card" id="results" aria-live="polite">
           <div class="results-head">
             <div>
@@ -797,6 +869,24 @@ a { color: inherit; }
           <div class="rate-line" id="rate-line"></div>
           <p class="warn-line" id="hours-warn" hidden data-i18n="results.hoursWarn">Add billable or admin hours above to see an hourly rate.</p>
         </aside>
+
+        <aside class="result-cta" id="result-cta" aria-labelledby="result-cta-title">
+          <span class="result-cta-kicker" data-i18n="rc.kicker">RESULT · NEXT STEP</span>
+          <h3 class="result-cta-title" id="result-cta-title" data-i18n="rc.title">Save this result as your 2027 checklist</h3>
+          <p class="result-cta-copy" id="result-cta-copy"></p>
+          <div class="result-cta-actions">
+            <a class="result-cta-btn" id="rc-primary" href="https://ranghey.gumroad.com/l/2027-freelancer-business-hub" target="_blank" rel="noopener noreferrer">
+              <span id="rc-primary-label">Get the 2027 Freelancer Hub — $12 on Gumroad</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="result-cta-share" id="result-share-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+              <span data-i18n="rc.share">Share result</span>
+            </button>
+          </div>
+          <p class="result-cta-foot"><span id="rc-foot"></span> · <a class="result-cta-alt" id="rc-secondary" href="https://ctee.kr/item/store/133165" target="_blank" rel="noopener noreferrer"><span id="rc-secondary-label">Korean mini pack on Ctee — ₩1,900</span></a></p>
+        </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -990,6 +1080,29 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- ================= RELATED BLOGS ================= -->
+  <section class="section related-section" id="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="related-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="related.eyebrow">MORE FROM THE BLOG</span></span>
+        <h2 class="related-title" id="related-title" data-i18n="related.title">More reading on freelancing, tax and side income</h2>
+        <p class="related-sub" data-i18n="related.sub">Long-form guides in Korean from the same publisher.</p>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="https://angelhyun.tistory.com/" target="_blank" rel="noopener noreferrer">
+          <span class="related-icon" aria-hidden="true">S</span>
+          <span><span class="related-card-name" data-i18n="related.card1.name">Sam’s Data</span><span class="related-card-desc" data-i18n="related.card1.desc">Korean money guides — take-home pay, year-end tax, fixed costs and side income</span></span>
+          <svg class="related-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="related-card" href="https://ecostock-kr.tistory.com/" target="_blank" rel="noopener noreferrer">
+          <span class="related-icon" aria-hidden="true">E</span>
+          <span><span class="related-card-name" data-i18n="related.card2.name">EcoStock</span><span class="related-card-desc" data-i18n="related.card2.desc">Korean dividend stock &amp; ETF notes for building passive income</span></span>
+          <svg class="related-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -998,6 +1111,8 @@ a { color: inherit; }
     <span data-i18n="footer.note">Free · No sign-up · All calculations run in your browser and nothing you enter is sent anywhere. Not tax advice.</span>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="calc-core">
 /* ==========================================================================
@@ -1823,6 +1938,29 @@ if (typeof module !== "undefined" && module.exports) {
       "cta.settleDueWord": "additional due",
       "cta.settleRefundWord": "refund",
 
+      "rc.kicker": "RESULT · NEXT STEP",
+      "rc.title": "Save this result as your 2027 checklist",
+      "rc.copyEn": "At these numbers you keep <strong>{net}</strong> after <strong>{tax}</strong> in tax — a true rate of <strong>{rate}</strong>. Turn this result into a monthly hub: the 2027 Side-Hustle & Freelancer Business Hub tracks income, expenses, tax reserve and clients ($12 on Gumroad).",
+      "rc.copyKo": "You keep <strong>{net}</strong> after tax at a true rate of <strong>{rate}</strong>, with a May settlement of <strong>{settle}</strong>. Move these numbers into the 2027 Freelancer 3.3% Refund & Expense 10-Minute Check Mini Pack ($1,900 KRW on Ctee) to check your withholding, May settlement and true hourly rate in 10 minutes.",
+      "rc.primaryBtn": "Get the 2027 Freelancer Hub — $12 on Gumroad",
+      "rc.secondaryBtn": "Korean mini pack on Ctee — ₩1,900",
+      "rc.share": "Share result",
+      "rc.foot": "Gumroad $12 · Ctee mini pack ₩1,900 · instant download · Excel 2016+ / Google Sheets / LibreOffice Calc",
+      "share.summaryTitle": "2027 Freelancer Tax, Hourly Rate & Net Profit Calculator result",
+      "share.net": "· After-tax net profit: {net}",
+      "share.rate": "· True hourly rate: {rate}",
+      "share.tax": "· Estimated tax (annual): {tax}",
+      "share.settle": "· May tax settlement: {settle}",
+      "toast.copied": "Result summary copied to clipboard",
+      "toast.failed": "Copy failed — please copy the URL from your address bar",
+      "related.eyebrow": "MORE FROM THE BLOG",
+      "related.title": "More reading on freelancing, tax and side income",
+      "related.sub": "Long-form guides in Korean from the same publisher.",
+      "related.card1.name": "Sam’s Data",
+      "related.card1.desc": "Korean money guides — take-home pay, year-end tax, fixed costs and side income",
+      "related.card2.name": "EcoStock",
+      "related.card2.desc": "Korean dividend stock & ETF notes for building passive income",
+
       "footer.brand": "Freelance True Rate 2027",
       "footer.note": "Free · No sign-up · All calculations run in your browser and nothing you enter is sent anywhere. Not tax advice."
     },
@@ -2117,6 +2255,29 @@ if (typeof module !== "undefined" && module.exports) {
       "cta.settleDueWord": "추가 납부",
       "cta.settleRefundWord": "환급",
 
+      "rc.kicker": "결과 · NEXT STEP",
+      "rc.title": "이 결과를 2027 PDF 체크리스트로 저장",
+      "rc.copyEn": "세금 <strong>{tax}</strong>을 내고 <strong>{net}</strong>이 남으며 실질 시급은 <strong>{rate}</strong>입니다. 이 결과를 2027 프리랜서·사이드허슬 비즈니스 허브(Gumroad $12)로 매달 기록해 보세요.",
+      "rc.copyKo": "세후 순수익 <strong>{net}</strong> · 실질 시급 <strong>{rate}</strong> · 5월 정산 <strong>{settle}</strong>. 이 숫자를 2027 프리랜서 3.3% 환급·경비 10분 점검 미니팩(엑셀 2탭 + 핵심 가이드 PDF 4쪽)으로 옮겨 10분 만에 점검하세요.",
+      "rc.primaryBtn": "크티에서 1,900원 미니팩 받기",
+      "rc.secondaryBtn": "영문판 Gumroad — $12",
+      "rc.share": "결과 공유하기",
+      "rc.foot": "크티 1,900원 · Gumroad $12 · 즉시 다운로드 · 엑셀 2016+ / Google Sheets / LibreOffice Calc",
+      "share.summaryTitle": "2027 프리랜서 세금·실질 시급 계산기 결과",
+      "share.net": "· 세후 순수익: {net}",
+      "share.rate": "· 실질 시급: {rate}",
+      "share.tax": "· 예상 세금(연): {tax}",
+      "share.settle": "· 5월 종합소득세 정산: {settle}",
+      "toast.copied": "결과 요약이 복사되었습니다",
+      "toast.failed": "복사에 실패했습니다. 주소창의 URL을 복사해 주세요",
+      "related.eyebrow": "MORE FROM THE BLOG",
+      "related.title": "이 계산기와 함께 보면 좋은 글",
+      "related.sub": "프리랜서·부업·절세 이야기를 블로그에서 더 자세히 다룹니다.",
+      "related.card1.name": "Sam’s Data",
+      "related.card1.desc": "연말정산·월급·고정비·부업 세금을 정리한 실전 재테크 블로그",
+      "related.card2.name": "에코스탁",
+      "related.card2.desc": "배당주·ETF·패시브 인컴을 공부하는 투자 기록 블로그",
+
       "footer.brand": "프리랜서 실질 시급 2027",
       "footer.note": "무료 · 가입 없음 · 모든 계산은 브라우저 안에서 이뤄지며 입력값은 어디에도 전송되지 않습니다. 세무 자문이 아닙니다."
     }
@@ -2131,6 +2292,8 @@ if (typeof module !== "undefined" && module.exports) {
     en: [50000, 75000, 100000, 150000],
     ko: [20000000, 30000000, 50000000, 80000000]
   };
+
+  let lastResult = null;
 
   const state = {
     lang: "en",
@@ -2364,6 +2527,11 @@ if (typeof module !== "undefined" && module.exports) {
       $("cta-store-link").href = links.cteeStore || links.ctee || "#";
       $("cta-store-link").textContent = t("cta.storeLink");
     }
+    if ($("rc-primary")) $("rc-primary").href = isKo ? links.ctee : links.gumroad;
+    if ($("rc-secondary")) $("rc-secondary").href = isKo ? links.gumroad : links.ctee;
+    if ($("rc-primary-label")) $("rc-primary-label").textContent = t("rc.primaryBtn");
+    if ($("rc-secondary-label")) $("rc-secondary-label").textContent = t("rc.secondaryBtn");
+    if ($("rc-foot")) $("rc-foot").textContent = t("rc.foot");
   }
 
   function applyStaticLanguage() {
@@ -2913,9 +3081,103 @@ if (typeof module !== "undefined" && module.exports) {
     });
   }
 
+  function renderResultCta(res) {
+    const copy = $("result-cta-copy");
+    if (!copy) return;
+    const rateText = res.trueHourlyRate === null ? "—" : hourly(res.trueHourlyRate) + t("unit.perHourShort");
+    if (res.mode === "en") {
+      copy.innerHTML = t("rc.copyEn", {
+        net: esc(money(res.afterTaxNetProfit)),
+        tax: esc(money(res.totalTax)),
+        rate: esc(rateText)
+      });
+      return;
+    }
+    let settleText;
+    if (res.settlement > 0.5) settleText = money(res.additionalDue) + " " + t("cta.settleDueWord");
+    else if (res.settlement < -0.5) settleText = money(res.refund) + " " + t("cta.settleRefundWord");
+    else settleText = money(0);
+    copy.innerHTML = t("rc.copyKo", {
+      net: esc(money(res.afterTaxNetProfit)),
+      rate: esc(rateText),
+      settle: esc(settleText)
+    });
+  }
+
+  function showToast(message) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("is-show");
+    if (showToast._timer) window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(function () { el.classList.remove("is-show"); }, 2600);
+  }
+
+  function buildShareSummary() {
+    const res = lastResult;
+    if (!res) return "";
+    const rateText = res.trueHourlyRate === null ? "—" : hourly(res.trueHourlyRate) + t("unit.perHourShort");
+    const lines = [t("share.summaryTitle")];
+    lines.push(t("share.net", { net: money(res.afterTaxNetProfit) }));
+    lines.push(t("share.rate", { rate: rateText }));
+    lines.push(t("share.tax", { tax: money(res.totalTax) }));
+    if (res.mode === "ko") {
+      let settleText;
+      if (res.settlement > 0.5) settleText = money(res.additionalDue) + " " + t("cta.settleDueWord");
+      else if (res.settlement < -0.5) settleText = money(res.refund) + " " + t("cta.settleRefundWord");
+      else settleText = money(0);
+      lines.push(t("share.settle", { settle: settleText }));
+    }
+    return lines.join("\n");
+  }
+
+  function copyTextFallback(text) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function shareResults() {
+    const summary = buildShareSummary();
+    const shareUrl = window.location.href;
+    const shareText = summary + "\n\n" + shareUrl;
+    const fallbackCopy = function () {
+      const done = function () { showToast(t("toast.copied")); };
+      const fail = function () {
+        const ok = copyTextFallback(shareText);
+        showToast(ok ? t("toast.copied") : t("toast.failed"));
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(shareText).then(done).catch(fail);
+      } else {
+        fail();
+      }
+    };
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: summary, url: shareUrl })
+        .catch(function (err) { if (!err || err.name !== "AbortError") fallbackCopy(); });
+      return;
+    }
+    fallbackCopy();
+  }
+
   function renderAll() {
     const input = currentInput();
     const res = C.calculate(state.lang, input);
+    lastResult = res;
     const target = C.calcTarget(state.lang, input);
     const sens = C.calcRateSensitivity(state.lang, input);
 
@@ -2929,6 +3191,7 @@ if (typeof module !== "undefined" && module.exports) {
     renderBreakdown(res);
     renderTargetSection(input, target);
     renderCtaCopy(res);
+    renderResultCta(res);
     updateSegments();
   }
 
@@ -3046,6 +3309,9 @@ if (typeof module !== "undefined" && module.exports) {
         setLanguage(btn.getAttribute("data-lang"));
       });
     });
+
+    const shareBtn = $("result-share-btn");
+    if (shareBtn) shareBtn.addEventListener("click", shareResults);
 
     const form = $("calc-form");
     if (form) form.addEventListener("submit", function (event) { event.preventDefault(); });
